@@ -473,10 +473,10 @@
         ]
       }
     },
-    "/events/places": {
+    "/events/grouped-by-place": {
       "get": {
-        "summary": "Search places with their number of events",
-        "operationId": "get-events-places",
+        "summary": "Search events grouped by place",
+        "operationId": "get-events-grouped-by-place",
         "description": "Returns the places with the most events that match the filters, with the number of events on each place. Meant for a map that shows one marker per place.\n\nIt takes the same filters as `GET /events` and returns at most 50 places, the place with the most events first. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\n`start`, `limit`, sorting, facets and `embed` have no effect. `groupBy` is refused.",
         "x-internal": true,
         "parameters": [
@@ -655,7 +655,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../models/search-placeEventCounts.json"
+                  "$ref": "../models/search-eventsGroupedByPlace.json"
                 },
                 "examples": {
                   "Example": {

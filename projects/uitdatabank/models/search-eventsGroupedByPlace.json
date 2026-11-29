@@ -1,5 +1,5 @@
 {
-  "title": "search.placeEventCounts",
+  "title": "search.eventsGroupedByPlace",
   "type": "object",
   "description": "The places with the most matching events, with the number of events on each place.",
   "properties": {
