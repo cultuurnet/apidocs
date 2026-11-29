@@ -15,25 +15,13 @@
         "type": "object",
         "properties": {
           "@id": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL of the place.",
-            "example": "https://io-test.uitdatabank.be/place/5cf42d51-3a4f-46f0-a8af-1cf672be8c84"
+            "$ref": "./place-@id.json"
           },
           "name": {
-            "type": "object",
-            "description": "Name of the place per language. Empty when the place has no name.",
-            "additionalProperties": { "type": "string" },
-            "example": { "nl": "Het Depot" }
+            "$ref": "./place-name.json"
           },
           "geo": {
-            "type": "object",
-            "description": "Coordinates of the place.",
-            "properties": {
-              "latitude": { "type": "number", "description": "Latitude of the place.", "example": 50.88 },
-              "longitude": { "type": "number", "description": "Longitude of the place.", "example": 4.7 }
-            },
-            "required": ["latitude", "longitude"]
+            "$ref": "./common-coordinates.json"
           },
           "eventCount": {
             "type": "integer",
