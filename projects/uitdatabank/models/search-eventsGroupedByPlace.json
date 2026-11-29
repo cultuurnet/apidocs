@@ -1,16 +1,31 @@
 {
   "title": "search.eventsGroupedByPlace",
   "type": "object",
-  "description": "The places with the most matching events, with the number of events on each place.",
+  "description": "A page of places with the number of matching events on each place.",
   "properties": {
-    "totalEvents": {
-      "type": "integer",
-      "description": "All events that match the filters, including online events, events without coordinates and events on places outside the list. It is not the sum of the `eventCount` of the places.",
-      "example": 7
+    "@context": {
+      "type": "string",
+      "description": "The JSON-LD context of the paged collection.",
+      "example": "http://www.w3.org/ns/hydra/context.jsonld"
     },
-    "places": {
+    "@type": {
+      "type": "string",
+      "description": "Always `PagedCollection`.",
+      "example": "PagedCollection"
+    },
+    "itemsPerPage": {
+      "type": "integer",
+      "description": "The number of places per page.",
+      "example": 30
+    },
+    "totalItems": {
+      "type": "integer",
+      "description": "The number of places with at least one matching event. It is exact up to about 3000 places and an estimate above that.",
+      "example": 1250
+    },
+    "member": {
       "type": "array",
-      "description": "At most 50 places, the place with the most events first. Only places with coordinates are included.",
+      "description": "The places on this page, the place with the most events first. Only places with coordinates are included.",
       "items": {
         "type": "object",
         "properties": {
@@ -33,5 +48,5 @@
       }
     }
   },
-  "required": ["totalEvents", "places"]
+  "required": ["itemsPerPage", "totalItems", "member"]
 }

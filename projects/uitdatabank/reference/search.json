@@ -477,7 +477,7 @@
       "get": {
         "summary": "Search events grouped by place",
         "operationId": "get-events-grouped-by-place",
-        "description": "Returns the places with the most events that match the filters, with the number of events on each place. Meant for a map that shows one marker per place.\n\nIt takes the same filters as `GET /events` and returns at most 50 places, the place with the most events first. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\n`start`, `limit`, sorting, facets and `embed` have no effect. `groupBy` is refused.",
+        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. The place with the most events comes first.\n\nIt takes the same filters as `GET /events`. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. Sorting, facets and `embed` have no effect. An invalid filter, a `limit` out of range or `groupBy` returns a 404, like on `GET /events`.",
         "x-internal": true,
         "parameters": [
           {
@@ -485,6 +485,28 @@
           },
           {
             "$ref": "#/components/parameters/x-api-key"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            },
+            "in": "query",
+            "name": "start",
+            "description": "The number of places to skip. See [pagination](https://docs.publiq.be/docs/uitdatabank/search-api/pagination)."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000,
+              "default": 30
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "The number of places to return. `0` returns the default of 30."
           },
           {
             "$ref": "#/components/parameters/text"
@@ -660,8 +682,11 @@
                 "examples": {
                   "Example": {
                     "value": {
-                      "totalEvents": 7,
-                      "places": [
+                      "@context": "http://www.w3.org/ns/hydra/context.jsonld",
+                      "@type": "PagedCollection",
+                      "itemsPerPage": 30,
+                      "totalItems": 2,
+                      "member": [
                         {
                           "@id": "https://io-test.uitdatabank.be/place/5cf42d51-3a4f-46f0-a8af-1cf672be8c84",
                           "name": {
@@ -691,21 +716,14 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request. A filter has an invalid value, or `groupBy` is used.",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         },
         "tags": [
