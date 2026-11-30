@@ -25,7 +25,7 @@
     },
     "member": {
       "type": "array",
-      "description": "The places on this page, the place with the most events first. Only places with coordinates are included.",
+      "description": "The places on this page, the place with the most events first. Places with the same number of events are sorted on their id, in ascending order. Only places with coordinates are included.",
       "items": {
         "type": "object",
         "properties": {

@@ -477,7 +477,7 @@
       "get": {
         "summary": "Search events grouped by place",
         "operationId": "get-events-grouped-by-place",
-        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. The place with the most events comes first.\n\nIt takes the same filters as `GET /events`. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. `groupBy`, `sort`, `facets`, `embed`, `embedUitpasPrices` and `embedCalendarSummaries` are refused, because the response has no list of events and no facets. A refused parameter, an invalid filter or a `limit` out of range returns a 404, like on `GET /events`.",
+        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. The place with the most events comes first. Places with the same number of events are sorted on their id, in ascending order.\n\nIt takes the same filters as `GET /events`. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. `groupBy`, `sort`, `facets`, `embed`, `embedUitpasPrices` and `embedCalendarSummaries` are refused, because the response has no list of events and no facets. A refused parameter, an invalid filter or a `limit` out of range returns a 404, like on `GET /events`.",
         "x-internal": true,
         "parameters": [
           {
