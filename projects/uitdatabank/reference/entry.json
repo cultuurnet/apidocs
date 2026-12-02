@@ -1092,6 +1092,186 @@
         ]
       }
     },
+    "/events/{eventId}/boa-capacity": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/eventId"
+        }
+      ],
+      "get": {
+        "summary": "boaCapacity - get",
+        "operationId": "event-boa-capacity-get",
+        "tags": [
+          "Events"
+        ],
+        "description": "Returns the BOA capacity declared for the event with the given `eventId`, in the same format as the `PUT` body.\n\nThe capacity is commercially sensitive and is kept apart from the event: it is never part of the event JSON, Search API or any other public output. Only callers that can edit the event can read or change it.",
+        "responses": {
+          "200": {
+            "description": "OK. The declared BOA capacity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../models/event-boaCapacity.json"
+                },
+                "examples": {
+                  "Limited capacity": {
+                    "value": {
+                      "measure": "maxDailyCapacity",
+                      "capacity": {
+                        "type": "limited",
+                        "maximum": 30
+                      }
+                    }
+                  },
+                  "Unlimited capacity": {
+                    "value": {
+                      "measure": "maxDailyCapacity",
+                      "capacity": {
+                        "type": "unlimited"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content. No BOA capacity has been declared for the event, so its capacity is unknown."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "USER_ACCESS_TOKEN": []
+          },
+          {
+            "CLIENT_ACCESS_TOKEN": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "boaCapacity - update",
+        "operationId": "event-boa-capacity-put",
+        "tags": [
+          "Events"
+        ],
+        "description": "Declares the BOA capacity of the event with the given `eventId`, replacing any capacity declared before.\n\nIt can be declared for every event, regardless of its calendar type. Changing the event's calendar does not change the declared capacity, and copying the event does not copy it.\n\nThe capacity is commercially sensitive and is kept apart from the event: it is never part of the event JSON, Search API or any other public output. Only callers that can edit the event can read or change it.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../models/event-boaCapacity-put.json"
+              },
+              "examples": {
+                "Limited capacity": {
+                  "value": {
+                    "measure": "maxDailyCapacity",
+                    "capacity": {
+                      "type": "limited",
+                      "maximum": 30
+                    }
+                  }
+                },
+                "Unlimited capacity": {
+                  "value": {
+                    "measure": "maxDailyCapacity",
+                    "capacity": {
+                      "type": "unlimited"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "The BOA capacity to declare for the event."
+        },
+        "responses": {
+          "204": {
+            "description": "No Content. The BOA capacity has been declared."
+          },
+          "400": {
+            "description": "Bad Request. Possible error types:\n\n* https://api.publiq.be/probs/body/missing\n* https://api.publiq.be/probs/body/invalid-syntax\n* https://api.publiq.be/probs/body/invalid-data",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "maximum missing for a limited capacity": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/body/invalid-data",
+                      "title": "Invalid body data",
+                      "status": 400,
+                      "schemaErrors": [
+                        {
+                          "jsonPointer": "/capacity",
+                          "error": "Required properties are missing: maximum"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "USER_ACCESS_TOKEN": []
+          },
+          {
+            "CLIENT_ACCESS_TOKEN": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "boaCapacity - delete",
+        "operationId": "event-boa-capacity-delete",
+        "tags": [
+          "Events"
+        ],
+        "description": "Removes the declared BOA capacity of the event with the given `eventId`, so its capacity is unknown again. Also succeeds when no capacity was declared.",
+        "responses": {
+          "204": {
+            "description": "No Content. The BOA capacity has been removed."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "USER_ACCESS_TOKEN": []
+          },
+          {
+            "CLIENT_ACCESS_TOKEN": []
+          }
+        ]
+      }
+    },
     "/events/{eventId}/booking-availability": {
       "parameters": [
         {
