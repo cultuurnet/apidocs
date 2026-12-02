@@ -1,0 +1,43 @@
+{
+  "title": "event.boaCapacity",
+  "type": "object",
+  "description": "The capacity of the [event](./models/event.json), declared for BOA reporting (buitenschoolse opvang en activiteiten).\n\nThe `measure` says which figure is declared. For now the only measure is `maxDailyCapacity`. Other measures may be added later, when the reporting rules change, without changing the meaning of existing declarations.\n\nA capacity can be declared for every event, but BOA reporting only takes events with `childrenOnly` set to `true` into account.\n\nThe capacity is commercially sensitive. It is never part of the event JSON, Search API or any other public output.",
+  "properties": {
+    "measure": {
+      "type": "string",
+      "enum": [
+        "maxDailyCapacity"
+      ],
+      "description": "Which capacity figure is declared.\n\n- `maxDailyCapacity`: the maximum number of attendees on a single day of the event."
+    },
+    "capacity": {
+      "allOf": [
+        {
+          "$ref": "./common-capacity.json"
+        },
+        {
+          "description": "The declared capacity, as the figure named by `measure`."
+        }
+      ]
+    }
+  },
+  "required": [
+    "measure",
+    "capacity"
+  ],
+  "examples": [
+    {
+      "measure": "maxDailyCapacity",
+      "capacity": {
+        "type": "limited",
+        "maximum": 30
+      }
+    },
+    {
+      "measure": "maxDailyCapacity",
+      "capacity": {
+        "type": "unlimited"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "capacity",
+  "type": "object",
+  "description": "A capacity: whether it is limited, and if so, its maximum number of attendees.",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "limited",
+        "unlimited"
+      ],
+      "description": "Whether the capacity is limited.\n\n- `limited`: the capacity is limited to `maximum`.\n- `unlimited`: there is no maximum. `maximum` is not allowed."
+    },
+    "maximum": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The maximum number of attendees. Required when `type` is `limited`, not allowed when `type` is `unlimited`."
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "oneOf": [
+    {
+      "title": "limited",
+      "properties": {
+        "type": {
+          "const": "limited"
+        }
+      },
+      "required": [
+        "maximum"
+      ]
+    },
+    {
+      "title": "unlimited",
+      "properties": {
+        "type": {
+          "const": "unlimited"
+        }
+      },
+      "not": {
+        "required": [
+          "maximum"
+        ]
+      }
+    }
+  ],
+  "examples": [
+    {
+      "type": "limited",
+      "maximum": 30
+    },
+    {
+      "type": "unlimited"
+    }
+  ]
+}
