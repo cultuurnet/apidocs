@@ -128,6 +128,26 @@
         },
         "example": 1
       },
+      "preferredRegions": {
+        "name": "preferredRegions",
+        "in": "query",
+        "required": false,
+        "description": "Regions whose locations are returned before locations elsewhere. ISO 3166-2 codes, for example `BE-VLG` (Flanders), `BE-BRU` (Brussels) or `BE-WAL` (Wallonia). Repeat the parameter for several regions: `?preferredRegions=BE-VLG&preferredRegions=BE-BRU`. This is a preference, not a filter: locations elsewhere are still returned, after the preferred ones. Without it, no region is preferred. Applied where the source knows the region of a location; other results keep their order.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$"
+          }
+        },
+        "example": [
+          "BE-VLG",
+          "BE-BRU"
+        ]
+      },
       "origin": {
         "name": "origin",
         "in": "query",
@@ -239,6 +259,26 @@
           "default": "BE"
         },
         "example": "BE"
+      },
+      "routePreferredRegions": {
+        "name": "preferredRegions",
+        "in": "query",
+        "required": false,
+        "description": "Regions preferred when `origin`, `destination` and `via` are given as text, like `preferredRegions` of `GET /coordinates`. ISO 3166-2 codes; repeat the parameter for several regions. Has no effect on points given as coordinates, and does not restrict the route itself.",
+        "style": "form",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$"
+          }
+        },
+        "example": [
+          "BE-VLG",
+          "BE-BRU"
+        ]
       }
     },
     "responses": {
@@ -381,6 +421,9 @@
           },
           {
             "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/preferredRegions"
           }
         ],
         "responses": {
@@ -472,6 +515,9 @@
           },
           {
             "$ref": "#/components/parameters/routeCountry"
+          },
+          {
+            "$ref": "#/components/parameters/routePreferredRegions"
           }
         ],
         "responses": {

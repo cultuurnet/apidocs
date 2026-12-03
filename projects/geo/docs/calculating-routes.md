@@ -59,6 +59,7 @@ When no route exists between the points, the response is a normal `200` with `to
 * `mode`: `car` (default), `bicycle` or `pedestrian`.
 * `alternatives`: ask for up to 3 alternative routes next to the recommended one. They follow in `member` after the recommended route; fewer may be returned when no sensible alternatives exist. Alternatives cannot be combined with `via`.
 * `country`: the country used to resolve `origin`, `destination` and `via` when they are text (`BE` by default). It does not restrict the route itself, which may cross a border.
+* `preferredRegions`: the regions preferred when `origin`, `destination` and `via` are text, as in [`GET /coordinates`](./finding-coordinates.md#getting-good-matches). It does not restrict the route itself.
 
 ## Drawing the route
 
