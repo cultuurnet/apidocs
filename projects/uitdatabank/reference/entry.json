@@ -1213,7 +1213,7 @@
                       "schemaErrors": [
                         {
                           "jsonPointer": "/capacity",
-                          "error": "Required properties are missing: maximum"
+                          "error": "The required properties (maximum) are missing"
                         }
                       ]
                     }

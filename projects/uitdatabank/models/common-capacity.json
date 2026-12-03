@@ -20,32 +20,26 @@
   "required": [
     "type"
   ],
-  "oneOf": [
-    {
-      "title": "limited",
-      "properties": {
-        "type": {
-          "const": "limited"
-        }
-      },
-      "required": [
-        "maximum"
-      ]
-    },
-    {
-      "title": "unlimited",
-      "properties": {
-        "type": {
-          "const": "unlimited"
-        }
-      },
-      "not": {
-        "required": [
-          "maximum"
-        ]
+  "if": {
+    "properties": {
+      "type": {
+        "const": "limited"
       }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "then": {
+    "required": [
+      "maximum"
+    ]
+  },
+  "else": {
+    "properties": {
+      "maximum": false
     }
-  ],
+  },
   "examples": [
     {
       "type": "limited",
