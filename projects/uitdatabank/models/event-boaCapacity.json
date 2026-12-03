@@ -8,7 +8,7 @@
       "enum": [
         "maxDailyCapacity"
       ],
-      "description": "Which capacity figure is declared.\n\n- `maxDailyCapacity`: the maximum number of attendees on a single day of the event."
+      "description": "Which capacity figure is declared.\n\n- `maxDailyCapacity`: the maximum number of attendees on a single day of the event.\n\nMore measures may be added in the future. Clients reading a declaration should be prepared to receive a `measure` they don't know yet."
     },
     "capacity": {
       "allOf": [
