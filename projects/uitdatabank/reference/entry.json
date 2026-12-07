@@ -1092,43 +1092,37 @@
         ]
       }
     },
-    "/events/{eventId}/boa-capacity": {
+    "/events/{eventId}/boa-capacity/max-daily": {
       "parameters": [
         {
           "$ref": "#/components/parameters/eventId"
         }
       ],
       "get": {
-        "summary": "boaCapacity - get",
-        "operationId": "event-boa-capacity-get",
+        "summary": "boaCapacity maxDaily - get",
+        "operationId": "event-boa-capacity-max-daily-get",
         "tags": [
           "Events"
         ],
-        "description": "Returns the BOA capacity declared for the event with the given `eventId`, in the same format as the `PUT` body. Returns `204 No Content` when no capacity has been declared.\n\nThe capacity is commercially sensitive and is kept apart from the event: it is never part of the event JSON, Search API or any other public output. Only callers that can edit the event can read or change it.",
+        "description": "Returns the maximum number of attendees on a single day, declared for BOA reporting for the event with the given `eventId`. Returns `204 No Content` when it has not been declared.\n\nOnly callers that can edit the event can read it. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
         "responses": {
           "200": {
-            "description": "OK. The declared BOA capacity.",
+            "description": "OK. The declared maximum daily BOA capacity.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../models/event-boaCapacity.json"
+                  "$ref": "../models/event-boaCapacity-maxDaily.json"
                 },
                 "examples": {
                   "Limited capacity": {
                     "value": {
-                      "measure": "maxDailyCapacity",
-                      "capacity": {
-                        "type": "limited",
-                        "maximum": 30
-                      }
+                      "type": "limited",
+                      "maximum": 30
                     }
                   },
                   "Unlimited capacity": {
                     "value": {
-                      "measure": "maxDailyCapacity",
-                      "capacity": {
-                        "type": "unlimited"
-                      }
+                      "type": "unlimited"
                     }
                   }
                 }
@@ -1136,7 +1130,7 @@
             }
           },
           "204": {
-            "description": "No Content. No BOA capacity has been declared for the event, so its capacity is unknown."
+            "description": "No Content. No maximum daily BOA capacity has been declared for the event, so it is unknown."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -1158,44 +1152,38 @@
         ]
       },
       "put": {
-        "summary": "boaCapacity - update",
-        "operationId": "event-boa-capacity-put",
+        "summary": "boaCapacity maxDaily - update",
+        "operationId": "event-boa-capacity-max-daily-put",
         "tags": [
           "Events"
         ],
-        "description": "Declares the BOA capacity of the event with the given `eventId`, replacing any capacity declared before.\n\nIt can be declared for every event, regardless of its calendar type. Changing the event's calendar does not change the declared capacity, and copying the event does not copy it. The capacity cannot be set via `POST /events` or `PUT /events/{eventId}`, and replacing the event via `PUT /events/{eventId}` keeps the declared capacity.\n\nThe capacity is commercially sensitive and is kept apart from the event: it is never part of the event JSON, Search API or any other public output. Only callers that can edit the event can read or change it.",
+        "description": "Declares the maximum number of attendees on a single day of the event with the given `eventId`, for BOA reporting, replacing any value declared before. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "../models/event-boaCapacity-put.json"
+                "$ref": "../models/event-boaCapacity-maxDaily-put.json"
               },
               "examples": {
                 "Limited capacity": {
                   "value": {
-                    "measure": "maxDailyCapacity",
-                    "capacity": {
-                      "type": "limited",
-                      "maximum": 30
-                    }
+                    "type": "limited",
+                    "maximum": 30
                   }
                 },
                 "Unlimited capacity": {
                   "value": {
-                    "measure": "maxDailyCapacity",
-                    "capacity": {
-                      "type": "unlimited"
-                    }
+                    "type": "unlimited"
                   }
                 }
               }
             }
           },
-          "description": "The BOA capacity to declare for the event."
+          "description": "The maximum daily BOA capacity to declare for the event."
         },
         "responses": {
           "204": {
-            "description": "No Content. The BOA capacity has been declared."
+            "description": "No Content. The maximum daily BOA capacity has been declared."
           },
           "400": {
             "description": "Bad Request. Possible error types:\n\n* https://api.publiq.be/probs/body/missing\n* https://api.publiq.be/probs/body/invalid-syntax\n* https://api.publiq.be/probs/body/invalid-data",
@@ -1212,7 +1200,7 @@
                       "status": 400,
                       "schemaErrors": [
                         {
-                          "jsonPointer": "/capacity",
+                          "jsonPointer": "/",
                           "error": "The required properties (maximum) are missing"
                         }
                       ]
@@ -1242,15 +1230,15 @@
         ]
       },
       "delete": {
-        "summary": "boaCapacity - delete",
-        "operationId": "event-boa-capacity-delete",
+        "summary": "boaCapacity maxDaily - delete",
+        "operationId": "event-boa-capacity-max-daily-delete",
         "tags": [
           "Events"
         ],
-        "description": "Removes the declared BOA capacity of the event with the given `eventId`, so its capacity is unknown again. Also succeeds when no capacity was declared.",
+        "description": "Removes the declared maximum daily BOA capacity of the event with the given `eventId`, so it is unknown again. Also succeeds when none was declared. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
         "responses": {
           "204": {
-            "description": "No Content. The BOA capacity has been removed."
+            "description": "No Content. The maximum daily BOA capacity has been removed."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"

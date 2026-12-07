@@ -134,6 +134,12 @@
             },
             {
               "type": "item",
+              "title": "Declaring BOA capacity",
+              "uri": "/docs/entry-api/events/boa-capacity.md",
+              "slug": "entry-api/events/declaring-boa-capacity"
+            },
+            {
+              "type": "item",
               "title": "Adding frequently asked questions (FAQs)",
               "uri": "/docs/entry-api/events/faqs.md",
               "slug": "entry-api/events/adding-faqs"

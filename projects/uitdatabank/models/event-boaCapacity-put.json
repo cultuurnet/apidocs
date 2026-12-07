@@ -1,5 +1,0 @@
-{
-  "$ref": "./event-boaCapacity.json",
-  "title": "event.boaCapacity.put",
-  "description": "Describes the request body to declare the BOA capacity of the [event](./models/event.json)."
-}
