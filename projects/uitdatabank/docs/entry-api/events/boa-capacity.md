@@ -19,7 +19,7 @@ Only callers that can [edit the event](./update.md) can read, declare or remove 
 
 The maximum daily capacity is the maximum number of attendees on a single day of the event. Declare it with [`PUT /events/{eventId}/boa-capacity/max-daily`](/reference/entry.json/paths/~1events~1{eventId}~1boa-capacity~1max-daily/put).
 
-When the capacity is limited, give its `maximum`:
+When the capacity is limited, give its `maximum`, a whole number of at least `1`:
 
 ```json
 {
@@ -35,6 +35,8 @@ When there is no maximum, leave `maximum` out:
   "type": "unlimited"
 }
 ```
+
+Sending a `maximum` with an `unlimited` capacity returns a `400` error.
 
 Each declaration replaces the one before.
 
