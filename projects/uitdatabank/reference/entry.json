@@ -1104,7 +1104,7 @@
         "tags": [
           "Events"
         ],
-        "description": "Returns the maximum number of attendees on a single day, declared for BOA reporting for the event with the given `eventId`. Returns `204 No Content` when it has not been declared.\n\nOnly callers that can edit the event can read it. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
+        "description": "Returns the maximum number of attendees on a single day, declared for BOA reporting for the event with the given `eventId`. Returns `404 Not Found` when it has not been declared.\n\nOnly callers that can edit the event can read it. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
         "responses": {
           "200": {
             "description": "OK. The declared maximum daily BOA capacity.",
@@ -1129,9 +1129,6 @@
               }
             }
           },
-          "204": {
-            "description": "No Content. No maximum daily BOA capacity has been declared for the event, so it is unknown."
-          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -1139,7 +1136,32 @@
             "$ref": "#/components/responses/Forbidden"
           },
           "404": {
-            "$ref": "#/components/responses/NotFound"
+            "description": "Not Found. Either the event does not exist, or no maximum daily BOA capacity has been declared for it, so it is unknown. The `detail` says which.\n\nThe `type` will always be `https://api.publiq.be/probs/url/not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "No capacity declared": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/url/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "No maximum daily BOA capacity found for the event with id \"76C6AC08-763C-492E-A68C-CBC43A857229\"."
+                    }
+                  },
+                  "Event not found": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/url/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "The event with id \"76C6AC08-763C-492E-A68C-CBC43A857229\" was not found."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "security": [

@@ -44,7 +44,7 @@ Each declaration replaces the one before.
 
 ## Reading and removing the maximum daily capacity
 
-[`GET /events/{eventId}/boa-capacity/max-daily`](/reference/entry.json/paths/~1events~1{eventId}~1boa-capacity~1max-daily/get) returns the declared capacity, in the same format as you declared it. When nothing has been declared, the capacity is unknown and the response is `204 No Content`.
+[`GET /events/{eventId}/boa-capacity/max-daily`](/reference/entry.json/paths/~1events~1{eventId}~1boa-capacity~1max-daily/get) returns the declared capacity, in the same format as you declared it. When nothing has been declared, the capacity is unknown and the response is `404 Not Found`. Its `detail` tells this apart from an event that does not exist.
 
 [`DELETE /events/{eventId}/boa-capacity/max-daily`](/reference/entry.json/paths/~1events~1{eventId}~1boa-capacity~1max-daily/delete) removes the declaration, so the capacity is unknown again.
 
