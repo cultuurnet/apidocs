@@ -1,8 +1,10 @@
 # Declaring BOA capacity
 
-For [BOA events](./create-boa.md) (buitenschoolse opvang en activiteiten), you can declare how many children the activity can take in. This capacity is used for BOA reporting, which only takes events with `childrenOnly` set to `true` into account. You can declare it for every event, regardless of its calendar type.
+For [BOA events](./create-boa.md) (buitenschoolse opvang en activiteiten), you can declare how many attendees the activity can take in. This capacity is used for BOA reporting, which only takes events with `childrenOnly` set to `true` into account. You can declare it for every event, regardless of its calendar type.
 
 In this guide you will learn how to declare, read and remove the BOA capacity of an event via Entry API.
+
+The capacity endpoints are grouped under `/events/{eventId}/boa-capacity`, with one path per measure. For now, the only measure is the [maximum daily capacity](#declaring-the-maximum-daily-capacity) at `/boa-capacity/max-daily`.
 
 Before getting started, we recommend that you have read the following guides:
 

@@ -98,6 +98,12 @@
             },
             {
               "type": "item",
+              "title": "Declaring BOA capacity",
+              "uri": "/docs/entry-api/events/boa-capacity.md",
+              "slug": "entry-api/events/declaring-boa-capacity"
+            },
+            {
+              "type": "item",
               "title": "Creating an online event",
               "uri": "/docs/entry-api/events/create-online.md",
               "slug": "entry-api/events/creating-an-online-event"
@@ -131,12 +137,6 @@
               "title": "Sharing ticket/reservation availability",
               "uri": "/docs/entry-api/events/booking-availability.md",
               "slug": "entry-api/events/sharing-ticket-or-reservation-availability"
-            },
-            {
-              "type": "item",
-              "title": "Declaring BOA capacity",
-              "uri": "/docs/entry-api/events/boa-capacity.md",
-              "slug": "entry-api/events/declaring-boa-capacity"
             },
             {
               "type": "item",
