@@ -772,6 +772,19 @@
             "name": "limit",
             "description": "The highest number of suggestions to return, from 1 to 50.",
             "example": 20
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "coordinates",
+                "regions"
+              ]
+            },
+            "in": "query",
+            "name": "searchFilter",
+            "description": "Only return suggestions whose `searchFilter` has this property. Use `coordinates` when you need a point, for example the start or end of a route: you get streets, addresses and places, and no municipalities. Use `regions` when you only want municipalities and their parts. Without this parameter you get both.",
+            "example": "coordinates"
           }
         ],
         "responses": {
