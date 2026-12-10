@@ -54,6 +54,7 @@ The capacity can only be declared via the endpoints above, not via [`POST /event
 
 * Updating the event, including replacing it via [`PUT /events/{eventId}`](/reference/entry.json/paths/~1events~1{eventId}/put) or changing its calendar, keeps the declared capacity.
 * Copying the event via [`POST /events/{eventId}/copies`](/reference/entry.json/paths/~1events~1{eventId}~1copies/post) does not copy the capacity. Declare it again on the copy if needed.
+* Once the event is deleted, all endpoints above return `404 Not Found` for it.
 
 ## Related guides
 
