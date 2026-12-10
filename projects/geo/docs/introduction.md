@@ -1,9 +1,10 @@
 # Introduction
 
-The Geo API answers two questions for the applications built on publiq's platform:
+The Geo API answers three questions for the applications built on publiq's platform:
 
 * **Where is this?** Turn an address, a venue or a point of interest into coordinates with [`GET /coordinates`](/reference/geo-api.json/paths/~1coordinates/get).
 * **How do I get there?** Calculate a route between two points, with distance, its shape and the area it covers, with [`GET /routes`](/reference/geo-api.json/paths/~1routes/get).
+* **Where is this user, roughly?** Get the approximate location of an IP address with [`GET /ip-addresses/{ipAddress}/location`](/reference/geo-api.json/paths/~1ip-addresses~1{ipAddress}~1location/get).
 
 Typical uses are a "near me" or "along my route" search for events in UiTdatabank, showing a venue on a map, or validating the address of a new place.
 
@@ -11,9 +12,9 @@ Typical uses are a "near me" or "along my route" search for events in UiTdataban
 
 The Geo API follows the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) principles shared by all publiq APIs: predictable resource-oriented URLs, JSON responses, standard HTTP methods and status codes, and [problem+json errors](./errors.md).
 
-It is a read-only API. Both resources are `GET` requests with query parameters, which makes them safe to retry and cache.
+It is a read-only API. Every resource is a `GET` request, which makes them safe to retry and cache.
 
-Behind the scenes the API combines several sources, for example the places in UiTdatabank, OpenStreetMap and a routing engine. You never talk to those sources directly, and the response format does not change when a source is added or replaced.
+Behind the scenes the API combines several sources, for example the places in UiTdatabank, OpenStreetMap, a routing engine and a database of IP address ranges. You never talk to those sources directly, and the response format does not change when a source is added or replaced.
 
 ## In this documentation
 
@@ -22,6 +23,7 @@ Behind the scenes the API combines several sources, for example the places in Ui
 * [Errors](./errors.md): the error types specific to the Geo API
 * [Finding coordinates](./finding-coordinates.md): how to get good matches
 * [Calculating routes](./calculating-routes.md): routes from text or coordinates, and finding events along a route
+* [Locating an IP address](./locating-an-ip-address.md): an approximate location for an end user, and how precise it is
 * The [API reference](/reference/geo-api.json) with every parameter and property
 
 ## Environments
