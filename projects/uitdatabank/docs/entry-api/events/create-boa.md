@@ -17,7 +17,7 @@ To ensure parents and children easily find the right activities, data quality is
 | Full schedule | `PUT /events/{eventId}/calendar` | Parents plan full days. Explicitly pass before- and after-school care hours ([`childcare`](../shared/calendar-info.md#childcare-times-events-only)), [adjusted opening hours](../shared/calendar-info.md#adjusted-opening-hours-periodicpermanent), and [specific holiday closures](../shared/calendar-info.md#closed-days-periodicpermanent). | single, multiple, periodic, permanent |
 | Overnight stays | `PATCH /events/{eventId}/sub-events` | For camps, clearly specify if the activity includes an [overnight stay](../shared/calendar-info.md#overnight-stay-events-only-singlemultiple) (`hasOvernightStay`). | single, multiple |
 | Waiting list | `PATCH /events/{eventId}/sub-events` | When a date is fully booked, do not leave parents without options: add a [`waitingListUrl`](./booking-availability.md#waiting-list) to the `bookingAvailability` of that date, pointing to an external page where they can register for a waiting list. | single, multiple |
-| Departure places | `PUT /events/{eventId}/departure-places` | If guided transport is provided from a school or another care location to the activity, [link these locations](/docs/uitdatabank/entry-api/reference/operations/update-a-event-departure-places). | all (requires `childrenOnly: true`) |
+| Departure places | `PUT /events/{eventId}/departure-places` | If guided transport is provided from a school or another care location to the activity, [link these locations](/docs/uitdatabank/entry-api/reference/operations/update-a-event-departure-place). | all (requires `childrenOnly: true`) |
 
 ## Request body example
 
