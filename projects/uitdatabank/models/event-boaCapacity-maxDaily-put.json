@@ -1,0 +1,9 @@
+{
+  "title": "event.boaCapacity.maxDaily.put",
+  "description": "Describes the request body to declare the maximum daily BOA capacity of the [event](./models/event.json).",
+  "allOf": [
+    {
+      "$ref": "./event-boaCapacity-maxDaily.json"
+    }
+  ]
+}

@@ -179,6 +179,7 @@ Example for a BOA event (calendarType `periodic`) showing `openingHoursClosedDay
 
 ## Related guides
 
+* [Declaring BOA capacity](./boa-capacity.md)
 * [Creating a new event](./create.md)
 * [Updating an event](./update.md)
 * [Calendar info](../shared/calendar-info.md)
