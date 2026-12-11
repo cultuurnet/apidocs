@@ -41,6 +41,12 @@
       "slug": "calculating-routes"
     },
     {
+      "type": "item",
+      "title": "Locating an IP address",
+      "uri": "docs/locating-an-ip-address.md",
+      "slug": "locating-an-ip-address"
+    },
+    {
       "type": "divider",
       "title": "API reference"
     },
