@@ -594,6 +594,8 @@
                 },
                 "examples": {
                   "City": {
+                    "summary": "City",
+                    "description": "The city of the IP address is known: the coordinates are the centre of the city.",
                     "value": {
                       "coordinates": {
                         "latitude": 50.8466,

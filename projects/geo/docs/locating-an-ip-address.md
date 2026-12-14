@@ -29,7 +29,7 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 
 The location of an IP address is an estimate. It is usually the centre of the city or region the address is registered in, not the place where the device is, and it can be tens of kilometres off. For some addresses only the country is known, and you get the centre of that country. Mobile networks, company networks and VPNs make it less precise still.
 
-`accuracyRadius` tells how rough the estimate is: a few kilometres when the city is known, hundreds of kilometres (up to `1000000` metres) when only the country is. It is an expectation, not a guarantee, and it is absent when the accuracy is not known.
+`accuracyRadius` tells how rough the estimate is: a few kilometres when the city is known, a hundred kilometres or more (up to `1000000` metres) when only the country is. It is an expectation, not a guarantee, and it is absent when the accuracy is not known.
 
 * **Check the radius.** Decide how rough is still useful to you. For a "near you" search, a location with a radius above 50 or 100 kilometres is better treated as unknown.
 * **Use it as a first guess.** For example to show events near the end user before they chose a location themselves, or to centre a map.
@@ -38,7 +38,9 @@ The location of an IP address is an estimate. It is usually the centre of the ci
 
 ## Which IP address to pass
 
-Pass the IP address of the end user as your server sees it. Behind a load balancer or a proxy that is the address in the `X-Forwarded-For` or `Forwarded` header, not the address of the connection.
+Pass the IP address of the end user as your server sees it. Behind a load balancer or a proxy, take it from the `X-Forwarded-For` or `Forwarded` header instead of the address of the connection.
+
+These headers can contain a list of addresses, and every address that was not added by one of your own proxies can be set by the client. Read the list from right to left, take the first address that is not one of your own proxies, and pass that single address.
 
 The Geo API does not look at the IP address your request comes from, because that is the address of your server.
 

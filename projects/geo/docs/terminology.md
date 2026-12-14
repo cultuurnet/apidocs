@@ -21,7 +21,7 @@ What `GET /coordinates` returns: a point that matched your text, as `coordinates
 
 `GET /ip-addresses/{ipAddress}/location` returns a location too: the approximate location of an IP address, usually the centre of a city or region, with an `accuracyRadius` in metres. See [locating an IP address](./locating-an-ip-address.md).
 
-A location is not a UiTdatabank place. It has no id and no URL, because it comes from several sources. When you need the UiTdatabank place itself, search it in the [Search API](https://docs.publiq.be/docs/uitdatabank/search-api/introduction) with the coordinates you got.
+A location is not a UiTdatabank place. It has no id, because it comes from several sources. When you need the UiTdatabank place itself, search it in the [Search API](https://docs.publiq.be/docs/uitdatabank/search-api/introduction) with the coordinates you got.
 
 ## Route
 
