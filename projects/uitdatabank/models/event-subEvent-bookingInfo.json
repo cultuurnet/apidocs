@@ -1,11 +1,15 @@
 {
   "title": "event.subEvent.bookingInfo",
   "type": "object",
-  "description": "Reservation link for a single date of the event. Only `url` is supported, other properties are ignored.",
+  "description": "Reservation link for a single date of the event. Only `url` and `urlLabel` are supported, other properties are ignored.",
   "properties": {
     "url": {
       "$ref": "./common-string-uri.json",
       "description": "URL to a website where tickets can be bought or a reservation can be made for this date. Other booking info such as phone numbers, email addresses and availability dates stays on the event itself."
+    },
+    "urlLabel": {
+      "$ref": "./common-bookingInfo-urlLabel.json",
+      "description": "Optional call-to-action text to show for the link to the reservation url of this date. See [our suggested values](./entry-api/shared/booking-and-contact-info#urllabel)."
     }
   },
   "required": [
