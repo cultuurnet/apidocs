@@ -477,7 +477,7 @@
       "get": {
         "summary": "Search events grouped by place",
         "operationId": "get-events-grouped-by-place",
-        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. The place with the most events comes first. Places with the same number of events are sorted on their id, in ascending order.\n\nIt takes the same filters as `GET /events`. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. `groupBy`, `sort`, `facets`, `embed`, `embedUitpasPrices` and `embedCalendarSummaries` are refused, because the response has no list of events and no facets. A refused parameter, an invalid filter or a `limit` out of range returns a 404, like on `GET /events`.",
+        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. The place with the most events comes first. Places with the same number of events are sorted on their id, in ascending order.\n\nIt takes the same filters as `GET /events`. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\nBy default an event only counts for its location. With `includeDeparturePlaces=true` places where events with accompanied transport depart also show up, each with a `departureEventCount`. The places are then sorted on the sum of `eventCount` and `departureEventCount`. The geo filters `bounds`, `coordinates` with `distance`, and `regions` then match events whose location or one of whose departure places lies in the area, and only the places in that area are returned. `totalItems` includes the places where events only depart.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. `groupBy`, `sort`, `facets`, `embed`, `embedUitpasPrices` and `embedCalendarSummaries` are refused, because the response has no list of events and no facets. A refused parameter, an invalid filter or a `limit` out of range returns a 404, like on `GET /events`.",
         "x-internal": true,
         "parameters": [
           {
@@ -507,6 +507,15 @@
             "in": "query",
             "name": "limit",
             "description": "The number of places to return. `0` returns the default of 30."
+          },
+          {
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "in": "query",
+            "name": "includeDeparturePlaces",
+            "description": "If set to `true`, the departure places of the events are included too, and each place gets a `departureEventCount`. The places are then sorted on the sum of `eventCount` and `departureEventCount`. The geo filters `bounds`, `coordinates` with `distance`, and `regions` then also match on the departure places, and only places in the requested area are returned. Departure places without coordinates are left out."
           },
           {
             "$ref": "#/components/parameters/text"
@@ -708,6 +717,40 @@
                             "longitude": 4.71
                           },
                           "eventCount": 2
+                        }
+                      ]
+                    }
+                  },
+                  "With departure places": {
+                    "value": {
+                      "@context": "http://www.w3.org/ns/hydra/context.jsonld",
+                      "@type": "PagedCollection",
+                      "itemsPerPage": 30,
+                      "totalItems": 2,
+                      "member": [
+                        {
+                          "@id": "https://io-test.uitdatabank.be/place/5cf42d51-3a4f-46f0-a8af-1cf672be8c84",
+                          "name": {
+                            "nl": "Het Depot"
+                          },
+                          "geo": {
+                            "latitude": 50.88,
+                            "longitude": 4.7
+                          },
+                          "eventCount": 3,
+                          "departureEventCount": 1
+                        },
+                        {
+                          "@id": "https://io-test.uitdatabank.be/place/3a1b9c0e-6d2f-4e8a-9b7c-2f5d8e1a4c63",
+                          "name": {
+                            "nl": "Station Leuven"
+                          },
+                          "geo": {
+                            "latitude": 50.88,
+                            "longitude": 4.72
+                          },
+                          "eventCount": 0,
+                          "departureEventCount": 2
                         }
                       ]
                     }
