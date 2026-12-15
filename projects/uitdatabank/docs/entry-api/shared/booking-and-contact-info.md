@@ -34,8 +34,8 @@ An example of a complete `bookingInfo` property looks like this:
     "url": "https://exampleurl.com/...",
     "urlLabel": {
       "nl": "Koop tickets",
-      "en": "Achetez des tickets",
-      "fr": "Buy tickets",
+      "fr": "Achetez des tickets",
+      "en": "Buy tickets",
       "de": "Tickets kaufen"
     },
     "phone": "+32 444 65 65 65",
@@ -48,7 +48,7 @@ An example of a complete `bookingInfo` property looks like this:
 
 ### url
 
-The `url` label is an optional property, used to display a link or button for attendees to buy a ticket online. It can be any `http://` or `https://` URL.
+The `url` property is an optional property, used to display a link or button for attendees to buy a ticket online. It can be any `http://` or `https://` URL.
 
 When the `url` property is set, you **must** also provide a `urlLabel` property.
 
@@ -84,6 +84,30 @@ The `availabilityStarts` property is an optional property that indicates when it
 ### availabilityEnds
 
 The `availabilityEnds` property is an optional property that indicates when the booking period ends. It is used to hide the booking info when it is no longer possible to book tickets. It must be an ISO-8601 datetime string.
+
+### Reservation link per date
+
+For events with calendarType `single` or `multiple`, each `subEvent` can have its own `bookingInfo` with a `url` and a `urlLabel`, when a date has a different reservation link or button text than the event. Both properties are required there. Other booking info, such as `phone`, `email` and the availability dates, stays on the event itself.
+
+```json
+{
+  "subEvent": [
+    {
+      "startDate": "2026-05-17T20:00:00+02:00",
+      "endDate": "2026-05-17T23:00:00+02:00",
+      "bookingInfo": {
+        "url": "https://exampleurl.com/...",
+        "urlLabel": {
+          "nl": "Reserveer plaatsen",
+          "fr": "Réservez des places",
+          "en": "Reserve places",
+          "de": "Platzieren Sie eine Reservierung"
+        }
+      }
+    }
+  ]
+}
+```
 
 ## contactPoint
 
