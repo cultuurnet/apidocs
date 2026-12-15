@@ -1,0 +1,44 @@
+{
+  "title": "bookingInfo.urlLabel",
+  "type": "object",
+  "description": "Call-to-action text to show for the link to the booking url. See [our suggested values](./entry-api/shared/booking-and-contact-info#urllabel).\n\nWhen writing, it is optional: when a `url` is given without a `urlLabel`, a default label is filled in. When reading, it is always present next to a `url`.",
+  "minProperties": 1,
+  "examples": [
+    {
+      "nl": "Nederlandse tekst",
+      "fr": "Texte français",
+      "de": "Deutscher Text",
+      "en": "English text"
+    }
+  ],
+  "properties": {
+    "nl": {
+      "type": "string",
+      "description": "Dutch description",
+      "example": "Nederlandse beschrijving",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "fr": {
+      "type": "string",
+      "description": "French description",
+      "example": "Description français",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "de": {
+      "type": "string",
+      "description": "German description",
+      "example": "Deutscher Beschreibung",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "en": {
+      "type": "string",
+      "description": "English description",
+      "example": "English description",
+      "pattern": "\\S",
+      "minLength": 1
+    }
+  }
+}
