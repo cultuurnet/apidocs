@@ -50,9 +50,11 @@ An example of a complete `bookingInfo` property looks like this:
 
 The `url` label is an optional property, used to display a link or button for attendees to buy a ticket online. It can be any `http://` or `https://` URL.
 
+When the `url` property is set, you **must** also provide a `urlLabel` property.
+
 ### urlLabel
 
-This property specifies what text should be shown in the link or button to buy tickets online. It is optional, also when `url` is provided.
+This property specifies what text should be shown in the link or button to buy tickets online. It is required when `url` is provided.
 
 It must be an object with language codes, like the `name` property of the event or place. At least a value for the `mainLanguage` of the event or place is required.
 

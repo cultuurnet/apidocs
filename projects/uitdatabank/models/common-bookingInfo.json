@@ -2,6 +2,11 @@
   "title": "bookingInfo",
   "type": "object",
   "description": "Booking info to buy tickets or reserve a place, containing one or more phone numbers, email addresses, and/or website URLs. [Here is a detailed guide](./entry-api/shared/booking-and-contact-info#bookinginfo) with more information.",
+  "dependentRequired": {
+    "url": [
+      "urlLabel"
+    ]
+  },
   "examples": [
     {
       "phone": "+32/01234567890",

@@ -9,10 +9,11 @@
     },
     "urlLabel": {
       "$ref": "./common-bookingInfo-urlLabel.json",
-      "description": "Optional call-to-action text to show for the link to the reservation url of this date. See [our suggested values](./entry-api/shared/booking-and-contact-info#urllabel)."
+      "description": "Call-to-action text to show for the link to the reservation url of this date. See [our suggested values](./entry-api/shared/booking-and-contact-info#urllabel)."
     }
   },
   "required": [
-    "url"
+    "url",
+    "urlLabel"
   ]
 }

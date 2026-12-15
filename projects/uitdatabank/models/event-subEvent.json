@@ -19,7 +19,11 @@
           "type": "Available"
         },
         "bookingInfo": {
-          "url": "https://www.example.com/reserve"
+          "url": "https://www.example.com/reserve",
+          "urlLabel": {
+            "nl": "Reserveer plaatsen",
+            "en": "Reserve places"
+          }
         },
         "hasOvernightStay": true
       }
