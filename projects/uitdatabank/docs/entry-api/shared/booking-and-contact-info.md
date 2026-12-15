@@ -52,7 +52,7 @@ The `url` property is an optional property, used to display a link or button for
 
 ### urlLabel
 
-This property specifies what text should be shown in the link or button to buy tickets online. It is optional when creating or updating, also when `url` is provided: a default label is then filled in. When reading, a `urlLabel` is always present next to a `url`.
+This property specifies what text should be shown in the link or button to buy tickets online. It is optional when creating or updating, also when `url` is provided: a default label is then filled in, in all four languages. When reading, a `urlLabel` is always present next to a `url`.
 
 It must be an object with language codes, like the `name` property of the event or place. At least a value for the `mainLanguage` of the event or place is required.
 
@@ -85,7 +85,7 @@ The `availabilityEnds` property is an optional property that indicates when the 
 
 ### Reservation link per date
 
-For events with calendarType `single` or `multiple`, each `subEvent` can have its own `bookingInfo` with a `url` and an optional `urlLabel`, when a date has a different reservation link or button text than the event. The same rules apply as for the [`urlLabel`](#urllabel) of the event, including the default label. Other booking info, such as `phone`, `email` and the availability dates, stays on the event itself.
+For events with calendarType `single` or `multiple`, each `subEvent` can have its own `bookingInfo` with a `url` and an optional `urlLabel`, when a date has a different reservation link or button text than the event. The same rules apply as for the [`urlLabel`](#urllabel) of the event, including the generic default label, not the `urlLabel` of the event. Other booking info, such as `phone`, `email` and the availability dates, stays on the event itself.
 
 ```json
 {

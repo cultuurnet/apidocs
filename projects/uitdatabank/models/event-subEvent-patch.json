@@ -176,7 +176,7 @@
             "$ref": "./event-subEvent-bookingInfo.json"
           },
           {
-            "description": "Reservation link for this date. If this property is omitted entirely, the existing reservation link is not altered. If included, it replaces the current reservation link and its label as a whole: when `urlLabel` is omitted, the default label is filled in, also when the date had its own label before. To remove a reservation link, use `PUT /events/{id}/calendar`, which replaces all subEvents."
+            "description": "Reservation link for this date. If this property is omitted entirely, the existing reservation link is not altered. If included, it replaces the current reservation link and its label as a whole, because a label belongs to its link: when `urlLabel` is omitted, the default label is filled in, also when the date had its own label before. To remove a reservation link, use `PUT /events/{id}/calendar`, which replaces all subEvents."
           }
         ]
       },
