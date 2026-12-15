@@ -20,12 +20,12 @@
     },
     "totalItems": {
       "type": "integer",
-      "description": "The number of places with at least one matching event. With `includeDeparturePlaces=true` this includes the places where events only depart. It is exact up to about 3000 places and an estimate above that.",
+      "description": "The number of places with at least one matching event, including the places where events only depart. It is exact up to about 3000 places and an estimate above that.",
       "example": 1250
     },
     "member": {
       "type": "array",
-      "description": "The places on this page, the place with the most events first. With `includeDeparturePlaces=true` they are sorted on the sum of `eventCount` and `departureEventCount`. Places with the same number of events are sorted on their id, in ascending order. Only places with coordinates are included.",
+      "description": "The places on this page, the place with the highest `eventCount` first. Places with the same `eventCount` are sorted on their id, in ascending order. Only places with coordinates are included.",
       "items": {
         "type": "object",
         "properties": {
@@ -40,16 +40,21 @@
           },
           "eventCount": {
             "type": "integer",
+            "description": "Number of matching events on this place: `locationEventCount` plus `departureEventCount`. The places are sorted on this number. An event whose location is also one of its departure places counts in both.",
+            "example": 4
+          },
+          "locationEventCount": {
+            "type": "integer",
             "description": "Number of matching events that take place on this place. `0` for a place where events only depart.",
             "example": 3
           },
           "departureEventCount": {
             "type": "integer",
-            "description": "Number of matching events that depart from this place. Only present with `includeDeparturePlaces=true`.",
+            "description": "Number of matching events that depart from this place.",
             "example": 1
           }
         },
-        "required": ["@id", "name", "geo", "eventCount"]
+        "required": ["@id", "name", "geo", "eventCount", "locationEventCount", "departureEventCount"]
       }
     }
   },
