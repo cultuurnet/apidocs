@@ -40,7 +40,7 @@
           },
           "eventCount": {
             "type": "integer",
-            "description": "Number of matching events on this place: `locationEventCount` plus `departureEventCount`. The places are sorted on this number. An event whose location is also one of its departure places counts in both.",
+            "description": "Number of matching events that take place on this place or depart from it. The places are sorted on this number. An event that takes place on this place and also departs from it counts once here, and in both `locationEventCount` and `departureEventCount`.",
             "example": 4
           },
           "locationEventCount": {
@@ -50,7 +50,7 @@
           },
           "departureEventCount": {
             "type": "integer",
-            "description": "Number of matching events that depart from this place.",
+            "description": "Number of matching events that depart from this place. `0` for a place where no events depart.",
             "example": 1
           }
         },
