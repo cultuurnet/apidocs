@@ -62,23 +62,38 @@
           "member"
         ]
       },
+      "IpAddress": {
+        "title": "ipAddress",
+        "description": "An IP address: IPv4 in dotted decimal notation (`193.190.253.1`) or IPv6 (`2001:6a8:3c80::1`).",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "ipv4"
+          },
+          {
+            "type": "string",
+            "format": "ipv6"
+          }
+        ],
+        "examples": [
+          "193.190.253.1",
+          "2001:6a8:3c80::1"
+        ]
+      },
       "IpAddressLookupRequest": {
         "title": "ipAddressLookupRequest",
         "type": "object",
         "description": "The IP address to look up.",
         "properties": {
           "ipAddress": {
-            "anyOf": [
+            "allOf": [
               {
-                "type": "string",
-                "format": "ipv4"
+                "$ref": "#/components/schemas/IpAddress"
               },
               {
-                "type": "string",
-                "format": "ipv6"
+                "description": "The IP address to locate: IPv4 in dotted decimal notation (`193.190.253.1`) or IPv6 (`2001:6a8:3c80::1`). Usually the address of the end user of your application, as your server sees it."
               }
-            ],
-            "description": "The IP address to locate: IPv4 in dotted decimal notation (`193.190.253.1`) or IPv6 (`2001:6a8:3c80::1`). Usually the address of the end user of your application, as your server sees it."
+            ]
           }
         },
         "required": [
@@ -99,17 +114,14 @@
         "description": "The result of looking up an IP address: its approximate location, with the radius the address is expected to be in. The lookup is not stored, so it has no id and cannot be retrieved again.",
         "properties": {
           "ipAddress": {
-            "anyOf": [
+            "allOf": [
               {
-                "type": "string",
-                "format": "ipv4"
+                "$ref": "#/components/schemas/IpAddress"
               },
               {
-                "type": "string",
-                "format": "ipv6"
+                "description": "The IP address that was looked up, as you sent it."
               }
-            ],
-            "description": "The IP address that was looked up, as you sent it."
+            ]
           },
           "location": {
             "allOf": [
@@ -117,14 +129,17 @@
                 "$ref": "#/components/schemas/Location"
               },
               {
-                "description": "The approximate location of the IP address, usually the centre of the city or region it is registered in. Absent when no location is known for the IP address, for example because it is a private address (`192.168.1.1`) or a loopback address (`127.0.0.1`)."
+                "type": "object",
+                "description": "The approximate location of the IP address, usually the centre of the city or region it is registered in, with the radius the address is expected to be in. Absent when no location is known for the IP address, for example because it is a private address (`192.168.1.1`) or a loopback address (`127.0.0.1`).",
+                "properties": {
+                  "accuracyRadius": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Radius in metres around `coordinates` in which the IP address is expected to be. A few kilometres when the city is known, up to `1000000` (1000 kilometres) when only the country is. Absent when the accuracy is not known."
+                  }
+                }
               }
             ]
-          },
-          "accuracyRadius": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Radius in metres around the `coordinates` of `location` in which the IP address is expected to be. A few kilometres when the city is known, up to `1000000` (1000 kilometres) when only the country is. Absent when there is no `location`, or when the accuracy is not known."
           }
         },
         "required": [
@@ -137,9 +152,9 @@
               "coordinates": {
                 "latitude": 50.8466,
                 "longitude": 4.3528
-              }
-            },
-            "accuracyRadius": 20000
+              },
+              "accuracyRadius": 20000
+            }
           },
           {
             "ipAddress": "192.168.1.1"
@@ -609,7 +624,7 @@
       "post": {
         "operationId": "post-ip-address-lookups",
         "summary": "Look up an IP address",
-        "description": "Looks up the approximate location of an IP address, and returns it as coordinates with an accuracy radius.\n\nUse it to show what is near the end user of your application without asking for the location of their device. The location is an estimate, usually the centre of the city or region the address is registered in, and can be tens of kilometres off: good enough for a first \"near you\", never for an address or a route. `accuracyRadius` tells how rough the estimate is.\n\nNothing is stored: the lookup you get back has no id and cannot be retrieved again. The request is a `POST` because the IP address is personal data that does not belong in a URL, and because the answer is not fixed: the location of an IP address can change, so the same request can give another result later.\n\nAn IP address without a known location, such as a private address, returns `200` without a `location`.\n\nRead the [locating an IP address](../docs/locating-an-ip-address.md) guide before you use it.",
+        "description": "Looks up the approximate location of an IP address, and returns it as coordinates with an accuracy radius.\n\nUse it to show what is near the end user of your application without asking for the location of their device. The location is an estimate, usually the centre of the city or region the address is registered in, and can be tens of kilometres off: good enough for a first \"near you\", never for an address or a route. The `accuracyRadius` of the location tells how rough the estimate is.\n\nNothing is stored: the lookup you get back has no id and cannot be retrieved again. The request is a `POST` because the IP address is personal data that does not belong in a URL, and because the answer is not fixed: the location of an IP address can change, so the same request can give another result later.\n\nAn IP address without a known location, such as a private address, returns `200` without a `location`.\n\nRead the [locating an IP address](../docs/locating-an-ip-address.md) guide before you use it.",
         "tags": [
           "IP address lookups"
         ],
@@ -654,23 +669,23 @@
                         "coordinates": {
                           "latitude": 50.8466,
                           "longitude": 4.3528
-                        }
-                      },
-                      "accuracyRadius": 20000
+                        },
+                        "accuracyRadius": 20000
+                      }
                     }
                   },
                   "Country only": {
                     "summary": "Country only",
-                    "description": "Only the country of the IP address is known: the coordinates are the centre of the country.",
+                    "description": "Only the country of the IP address is known: the coordinates are the centre of the country. Here for an IPv6 address.",
                     "value": {
-                      "ipAddress": "193.190.253.1",
+                      "ipAddress": "2001:6a8:3c80::1",
                       "location": {
                         "coordinates": {
                           "latitude": 50.8333,
                           "longitude": 4.0
-                        }
-                      },
-                      "accuracyRadius": 100000
+                        },
+                        "accuracyRadius": 100000
+                      }
                     }
                   },
                   "No known location": {

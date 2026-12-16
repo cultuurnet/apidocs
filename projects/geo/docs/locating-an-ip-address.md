@@ -21,13 +21,13 @@ Content-Type: application/json
 {
   "ipAddress": "193.190.253.1",
   "location": {
-    "coordinates": { "latitude": 50.8466, "longitude": 4.3528 }
-  },
-  "accuracyRadius": 20000
+    "coordinates": { "latitude": 50.8466, "longitude": 4.3528 },
+    "accuracyRadius": 20000
+  }
 }
 ```
 
-The response is an [IP address lookup](./terminology.md#ip-address-lookup): the IP address you sent, its [location](./terminology.md#location), and the `accuracyRadius` in metres around the coordinates in which the IP address is expected to be. Both IPv4 and IPv6 addresses work:
+The response is an [IP address lookup](./terminology.md#ip-address-lookup): the IP address you sent and its [location](./terminology.md#location). Next to the coordinates, that location has an `accuracyRadius`: the radius in metres around the coordinates in which the IP address is expected to be. Both IPv4 and IPv6 addresses work:
 
 ```json
 {
@@ -46,7 +46,7 @@ Nothing is created or stored: the lookup has no id, and you cannot retrieve it a
 
 The location of an IP address is an estimate. It is usually the centre of the city or region the address is registered in, not the place where the device is, and it can be tens of kilometres off. For some addresses only the country is known, and you get the centre of that country. Mobile networks, company networks and VPNs make it less precise still.
 
-`accuracyRadius` tells how rough the estimate is: a few kilometres when the city is known, a hundred kilometres or more (up to `1000000` metres) when only the country is. It is an expectation, not a guarantee, and it is absent when the accuracy is not known or when there is no `location`.
+`accuracyRadius` tells how rough the estimate is: a few kilometres when the city is known, a hundred kilometres or more (up to `1000000` metres) when only the country is. It is an expectation, not a guarantee, and it is absent when the accuracy is not known.
 
 * **Check the radius.** Decide how rough is still useful to you. For a "near you" search, a location with a radius above 50 or 100 kilometres is better treated as unknown.
 * **Use it as a first guess.** For example to show events near the end user before they chose a location themselves, or to centre a map.
@@ -65,7 +65,7 @@ The Geo API does not look at the IP address your request comes from, because tha
 
 ## When no location is known
 
-Not every IP address has a location. Private addresses (`192.168.1.1`, `10.0.0.1`), loopback addresses (`127.0.0.1`, `::1`) and some public ranges are unknown. That is not an error: the API answers `200` with a lookup without `location` and `accuracyRadius`:
+Not every IP address has a location. Private addresses (`192.168.1.1`, `10.0.0.1`), loopback addresses (`127.0.0.1`, `::1`) and some public ranges are unknown. That is not an error: the API answers `200` with a lookup without `location`:
 
 ```json
 {
