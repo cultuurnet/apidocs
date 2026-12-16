@@ -4,7 +4,7 @@ The Geo API answers three questions for the applications built on publiq's platf
 
 * **Where is this?** Turn an address, a venue or a point of interest into coordinates with [`GET /coordinates`](/reference/geo-api.json/paths/~1coordinates/get).
 * **How do I get there?** Calculate a route between two points, with distance, its shape and the area it covers, with [`GET /routes`](/reference/geo-api.json/paths/~1routes/get).
-* **Where is this user, roughly?** Get the approximate location of an IP address with [`GET /ip-addresses/{ipAddress}/location`](/reference/geo-api.json/paths/~1ip-addresses~1{ipAddress}~1location/get).
+* **Where is this user, roughly?** Look up the approximate location of an IP address with [`POST /ip-address-lookups`](/reference/geo-api.json/paths/~1ip-address-lookups/post).
 
 Typical uses are a "near me" or "along my route" search for events in UiTdatabank, showing a venue on a map, or validating the address of a new place.
 
@@ -12,7 +12,7 @@ Typical uses are a "near me" or "along my route" search for events in UiTdataban
 
 The Geo API follows the [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) principles shared by all publiq APIs: predictable resource-oriented URLs, JSON responses, standard HTTP methods and status codes, and [problem+json errors](./errors.md).
 
-It is a read-only API. Every resource is a `GET` request, which makes them safe to retry and cache.
+It is a read-only API: no request stores or changes data. Coordinates and routes are `GET` requests, which makes them safe to retry and cache. Looking up an IP address is a `POST` request with a JSON body, so that the IP address stays out of the URL.
 
 Behind the scenes the API combines several sources, for example the places in UiTdatabank, OpenStreetMap, a routing engine and a database of IP address ranges. You never talk to those sources directly, and the response format does not change when a source is added or replaced.
 

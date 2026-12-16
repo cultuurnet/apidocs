@@ -3,7 +3,7 @@
   "info": {
     "title": "Geo API",
     "version": "1.0",
-    "description": "Find the coordinates of an address or a place, calculate a route between two points, and find the approximate location of an IP address.\n\nThe Geo API is a read-only API with three resources:\n\n* [`GET /coordinates`](./geo-api.json/paths/~1coordinates/get) turns free text (an address, a venue, a point of interest) into coordinates.\n* [`GET /routes`](./geo-api.json/paths/~1routes/get) calculates a route between an origin and a destination, each given as coordinates or as free text.\n* [`GET /ip-addresses/{ipAddress}/location`](./geo-api.json/paths/~1ip-addresses~1{ipAddress}~1location/get) gives the approximate location of an IP address.\n\nRead the [introduction](../docs/introduction.md) and the guides before you start.\n\nEvery request carries an access token in the `Authorization` header; see [Authentication](../docs/authentication.md).",
+    "description": "Find the coordinates of an address or a place, calculate a route between two points, and find the approximate location of an IP address.\n\nThe Geo API has three resources:\n\n* [`GET /coordinates`](./geo-api.json/paths/~1coordinates/get) turns free text (an address, a venue, a point of interest) into coordinates.\n* [`GET /routes`](./geo-api.json/paths/~1routes/get) calculates a route between an origin and a destination, each given as coordinates or as free text.\n* [`POST /ip-address-lookups`](./geo-api.json/paths/~1ip-address-lookups/post) looks up the approximate location of an IP address.\n\nNone of them stores or changes data.\n\nRead the [introduction](../docs/introduction.md) and the guides before you start.\n\nEvery request carries an access token in the `Authorization` header; see [Authentication](../docs/authentication.md).",
     "contact": {
       "name": "publiq helpdesk",
       "email": "technical-support@publiq.be",
@@ -25,7 +25,7 @@
       "name": "Coordinates"
     },
     {
-      "name": "IP addresses"
+      "name": "IP address lookups"
     },
     {
       "name": "Routes"
@@ -62,31 +62,87 @@
           "member"
         ]
       },
-      "IpAddressLocation": {
-        "title": "ipAddressLocation",
-        "description": "The approximate location of an IP address: a location, with the radius the address is expected to be in.",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Location"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "accuracyRadius": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "Radius in metres around `coordinates` in which the IP address is expected to be. A few kilometres when the city is known, up to `1000000` (1000 kilometres) when only the country is. Absent when the accuracy is not known."
+      "IpAddressLookupRequest": {
+        "title": "ipAddressLookupRequest",
+        "type": "object",
+        "description": "The IP address to look up.",
+        "properties": {
+          "ipAddress": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "ipv4"
+              },
+              {
+                "type": "string",
+                "format": "ipv6"
               }
-            }
+            ],
+            "description": "The IP address to locate: IPv4 in dotted decimal notation (`193.190.253.1`) or IPv6 (`2001:6a8:3c80::1`). Usually the address of the end user of your application, as your server sees it."
           }
+        },
+        "required": [
+          "ipAddress"
         ],
         "examples": [
           {
-            "coordinates": {
-              "latitude": 50.8466,
-              "longitude": 4.3528
+            "ipAddress": "193.190.253.1"
+          },
+          {
+            "ipAddress": "2001:6a8:3c80::1"
+          }
+        ]
+      },
+      "IpAddressLookup": {
+        "title": "ipAddressLookup",
+        "type": "object",
+        "description": "The result of looking up an IP address: its approximate location, with the radius the address is expected to be in. The lookup is not stored, so it has no id and cannot be retrieved again.",
+        "properties": {
+          "ipAddress": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "ipv4"
+              },
+              {
+                "type": "string",
+                "format": "ipv6"
+              }
+            ],
+            "description": "The IP address that was looked up, as you sent it."
+          },
+          "location": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "description": "The approximate location of the IP address, usually the centre of the city or region it is registered in. Absent when no location is known for the IP address, for example because it is a private address (`192.168.1.1`) or a loopback address (`127.0.0.1`)."
+              }
+            ]
+          },
+          "accuracyRadius": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Radius in metres around the `coordinates` of `location` in which the IP address is expected to be. A few kilometres when the city is known, up to `1000000` (1000 kilometres) when only the country is. Absent when there is no `location`, or when the accuracy is not known."
+          }
+        },
+        "required": [
+          "ipAddress"
+        ],
+        "examples": [
+          {
+            "ipAddress": "193.190.253.1",
+            "location": {
+              "coordinates": {
+                "latitude": 50.8466,
+                "longitude": 4.3528
+              }
             },
             "accuracyRadius": 20000
+          },
+          {
+            "ipAddress": "192.168.1.1"
           }
         ]
       },
@@ -310,32 +366,6 @@
           "BE-VLG",
           "BE-BRU"
         ]
-      },
-      "ipAddress": {
-        "name": "ipAddress",
-        "in": "path",
-        "required": true,
-        "description": "The IP address to locate: IPv4 in dotted decimal notation (`193.190.253.1`) or IPv6 (`2001:6a8:3c80::1`). Usually the address of the end user of your application, as your server sees it.",
-        "schema": {
-          "anyOf": [
-            {
-              "type": "string",
-              "format": "ipv4"
-            },
-            {
-              "type": "string",
-              "format": "ipv6"
-            }
-          ]
-        },
-        "examples": {
-          "IPv4": {
-            "value": "193.190.253.1"
-          },
-          "IPv6": {
-            "value": "2001:6a8:3c80::1"
-          }
-        }
       }
     },
     "responses": {
@@ -438,28 +468,32 @@
           }
         }
       },
-      "IpAddressLocationNotFound": {
-        "description": "The location could not be found. This can be due to one of two reasons:\n\n* `ipAddress` is not a valid IPv4 or IPv6 address\n* No location is known for the IP address, for example because it is a private address (`192.168.1.1`) or a loopback address (`127.0.0.1`)\n\nThe `detail` property of the response tells which of the two.\n\nThe `type` is always `https://api.publiq.be/probs/url/not-found`.",
+      "InvalidIpAddressLookup": {
+        "description": "The request body is not a valid IP address lookup. This can be due to one of multiple reasons:\n\n* The body is missing: `https://api.publiq.be/probs/body/missing`\n* The body is not valid JSON: `https://api.publiq.be/probs/body/invalid-syntax`\n* `ipAddress` is missing, or is not a valid IPv4 or IPv6 address: `https://api.publiq.be/probs/body/invalid-data`, with the details in `schemaErrors`\n\nAn IP address without a known location is not an error: it returns `200` without a `location`.",
         "content": {
           "application/problem+json": {
             "schema": {
               "$ref": "#/components/schemas/Error"
             },
             "examples": {
-              "Unknown location": {
-                "value": {
-                  "type": "https://api.publiq.be/probs/url/not-found",
-                  "title": "Not Found",
-                  "status": 404,
-                  "detail": "No location is known for IP address 192.168.1.1"
-                }
-              },
               "Invalid IP address": {
                 "value": {
-                  "type": "https://api.publiq.be/probs/url/not-found",
-                  "title": "Not Found",
-                  "status": 404,
-                  "detail": "Path parameter \"ipAddress\" must be an IPv4 or IPv6 address"
+                  "type": "https://api.publiq.be/probs/body/invalid-data",
+                  "title": "Invalid body data",
+                  "status": 400,
+                  "schemaErrors": [
+                    {
+                      "jsonPointer": "/ipAddress",
+                      "error": "The string should be an IPv4 or IPv6 address"
+                    }
+                  ]
+                }
+              },
+              "Missing body": {
+                "value": {
+                  "type": "https://api.publiq.be/probs/body/missing",
+                  "title": "Body missing",
+                  "status": 400
                 }
               }
             }
@@ -571,35 +605,56 @@
         }
       }
     },
-    "/ip-addresses/{ipAddress}/location": {
-      "get": {
-        "operationId": "get-ip-address-location",
-        "summary": "Locate an IP address",
-        "description": "Returns the approximate location of an IP address, as coordinates with an accuracy radius.\n\nUse it to show what is near the end user of your application without asking for the location of their device. The location is an estimate, usually the centre of the city or region the address is registered in, and can be tens of kilometres off: good enough for a first \"near you\", never for an address or a route. `accuracyRadius` tells how rough the estimate is.\n\nAn IP address without a known location, such as a private address, returns `404`.\n\nRead the [locating an IP address](../docs/locating-an-ip-address.md) guide before you use it.",
+    "/ip-address-lookups": {
+      "post": {
+        "operationId": "post-ip-address-lookups",
+        "summary": "Look up an IP address",
+        "description": "Looks up the approximate location of an IP address, and returns it as coordinates with an accuracy radius.\n\nUse it to show what is near the end user of your application without asking for the location of their device. The location is an estimate, usually the centre of the city or region the address is registered in, and can be tens of kilometres off: good enough for a first \"near you\", never for an address or a route. `accuracyRadius` tells how rough the estimate is.\n\nNothing is stored: the lookup you get back has no id and cannot be retrieved again. The request is a `POST` because the IP address is personal data that does not belong in a URL, and because the answer is not fixed: the location of an IP address can change, so the same request can give another result later.\n\nAn IP address without a known location, such as a private address, returns `200` without a `location`.\n\nRead the [locating an IP address](../docs/locating-an-ip-address.md) guide before you use it.",
         "tags": [
-          "IP addresses"
+          "IP address lookups"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ipAddress"
+        "requestBody": {
+          "description": "The IP address to look up, as a JSON object with a single `ipAddress` property.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IpAddressLookupRequest"
+              },
+              "examples": {
+                "IPv4": {
+                  "value": {
+                    "ipAddress": "193.190.253.1"
+                  }
+                },
+                "IPv6": {
+                  "value": {
+                    "ipAddress": "2001:6a8:3c80::1"
+                  }
+                }
+              }
+            }
           }
-        ],
+        },
         "responses": {
           "200": {
-            "description": "The approximate location of the IP address, with its accuracy radius in metres.",
+            "description": "The lookup of the IP address: its approximate location with the accuracy radius in metres, or no `location` when none is known.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/IpAddressLocation"
+                  "$ref": "#/components/schemas/IpAddressLookup"
                 },
                 "examples": {
                   "City": {
                     "summary": "City",
                     "description": "The city of the IP address is known: the coordinates are the centre of the city.",
                     "value": {
-                      "coordinates": {
-                        "latitude": 50.8466,
-                        "longitude": 4.3528
+                      "ipAddress": "193.190.253.1",
+                      "location": {
+                        "coordinates": {
+                          "latitude": 50.8466,
+                          "longitude": 4.3528
+                        }
                       },
                       "accuracyRadius": 20000
                     }
@@ -608,25 +663,35 @@
                     "summary": "Country only",
                     "description": "Only the country of the IP address is known: the coordinates are the centre of the country.",
                     "value": {
-                      "coordinates": {
-                        "latitude": 50.8333,
-                        "longitude": 4.0
+                      "ipAddress": "193.190.253.1",
+                      "location": {
+                        "coordinates": {
+                          "latitude": 50.8333,
+                          "longitude": 4.0
+                        }
                       },
                       "accuracyRadius": 100000
+                    }
+                  },
+                  "No known location": {
+                    "summary": "No known location",
+                    "description": "No location is known for the IP address, here because it is a private address.",
+                    "value": {
+                      "ipAddress": "192.168.1.1"
                     }
                   }
                 }
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidIpAddressLookup"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/IpAddressLocationNotFound"
           }
         }
       }
