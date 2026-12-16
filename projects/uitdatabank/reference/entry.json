@@ -1092,6 +1092,230 @@
         ]
       }
     },
+    "/events/{eventId}/boa-capacity/max-daily": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/eventId"
+        }
+      ],
+      "get": {
+        "summary": "boaCapacity maxDaily - get",
+        "operationId": "event-boa-capacity-max-daily-get",
+        "tags": [
+          "Events"
+        ],
+        "description": "Returns the maximum number of attendees on a single day, declared for BOA reporting for the event with the given `eventId`. Returns `404 Not Found` when it has not been declared.\n\nOnly callers that can edit the event can read it. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
+        "responses": {
+          "200": {
+            "description": "OK. The declared maximum daily BOA capacity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../models/event-boaCapacity-maxDaily.json"
+                },
+                "examples": {
+                  "Limited capacity": {
+                    "value": {
+                      "type": "limited",
+                      "maximum": 30
+                    }
+                  },
+                  "Unlimited capacity": {
+                    "value": {
+                      "type": "unlimited"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not Found. Either the event does not exist or has been deleted, or no maximum daily BOA capacity has been declared for it, so it is unknown. The `detail` says which.\n\nThe `type` will always be `https://api.publiq.be/probs/url/not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "No capacity declared": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/url/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "No maximum daily BOA capacity found for the event with id \"76C6AC08-763C-492E-A68C-CBC43A857229\"."
+                    }
+                  },
+                  "Event not found": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/url/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "The event with id \"76C6AC08-763C-492E-A68C-CBC43A857229\" was not found."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "USER_ACCESS_TOKEN": []
+          },
+          {
+            "CLIENT_ACCESS_TOKEN": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "boaCapacity maxDaily - update",
+        "operationId": "event-boa-capacity-max-daily-put",
+        "tags": [
+          "Events"
+        ],
+        "description": "Declares the maximum number of attendees on a single day of the event with the given `eventId`, for BOA reporting, replacing any value declared before. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../models/event-boaCapacity-maxDaily-put.json"
+              },
+              "examples": {
+                "Limited capacity": {
+                  "value": {
+                    "type": "limited",
+                    "maximum": 30
+                  }
+                },
+                "Unlimited capacity": {
+                  "value": {
+                    "type": "unlimited"
+                  }
+                }
+              }
+            }
+          },
+          "description": "The maximum daily BOA capacity to declare for the event."
+        },
+        "responses": {
+          "204": {
+            "description": "No Content. The maximum daily BOA capacity has been declared."
+          },
+          "400": {
+            "description": "Bad Request. Possible error types:\n\n* https://api.publiq.be/probs/body/missing\n* https://api.publiq.be/probs/body/invalid-syntax\n* https://api.publiq.be/probs/body/invalid-data",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "maximum missing for a limited capacity": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/body/invalid-data",
+                      "title": "Invalid body data",
+                      "status": 400,
+                      "schemaErrors": [
+                        {
+                          "jsonPointer": "/",
+                          "error": "The required properties (maximum) are missing"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not Found. The event does not exist or has been deleted.\n\nThe `type` will always be `https://api.publiq.be/probs/url/not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Event not found": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/url/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "The event with id \"76C6AC08-763C-492E-A68C-CBC43A857229\" was not found."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "USER_ACCESS_TOKEN": []
+          },
+          {
+            "CLIENT_ACCESS_TOKEN": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "boaCapacity maxDaily - delete",
+        "operationId": "event-boa-capacity-max-daily-delete",
+        "tags": [
+          "Events"
+        ],
+        "description": "Removes the declared maximum daily BOA capacity of the event with the given `eventId`, so it is unknown again. Also succeeds when none was declared. See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
+        "responses": {
+          "204": {
+            "description": "No Content. The maximum daily BOA capacity has been removed."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Not Found. The event does not exist or has been deleted.\n\nThe `type` will always be `https://api.publiq.be/probs/url/not-found`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Event not found": {
+                    "value": {
+                      "type": "https://api.publiq.be/probs/url/not-found",
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "The event with id \"76C6AC08-763C-492E-A68C-CBC43A857229\" was not found."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "USER_ACCESS_TOKEN": []
+          },
+          {
+            "CLIENT_ACCESS_TOKEN": []
+          }
+        ]
+      }
+    },
     "/events/{eventId}/booking-availability": {
       "parameters": [
         {
