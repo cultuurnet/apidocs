@@ -85,7 +85,7 @@ The `availabilityEnds` property is an optional property that indicates when the 
 
 ### Reservation link per date
 
-For events with calendarType `single` or `multiple`, each `subEvent` can have its own `bookingInfo` with a `url` and an optional `urlLabel`, when a date has a different reservation link or button text than the event. The same rules apply as for the [`urlLabel`](#urllabel) of the event. Without a `urlLabel`, the date gets the default label, not the `urlLabel` of the event. Other booking info, such as `phone`, `email` and the availability dates, stays on the event itself.
+For events with calendarType `single` or `multiple`, each `subEvent` can have its own `bookingInfo` with a `url` and an optional `urlLabel`, when a date has a different reservation link or button text than the event. The same rules apply as for the [`urlLabel`](#urllabel) of the event. Without a `urlLabel`, the date gets the default label, not the `urlLabel` of the event.
 
 ```json
 {
