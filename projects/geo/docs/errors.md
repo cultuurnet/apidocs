@@ -18,6 +18,7 @@ Note that [`GET /coordinates`](/reference/geo-api.json/paths/~1coordinates/get) 
 
 ## Other status codes
 
+* `400` `https://api.publiq.be/probs/body/invalid-data`: the body of [`POST /ip-address-lookups`](/reference/geo-api.json/paths/~1ip-address-lookups/post) has no `ipAddress`, or its value is not an IPv4 or IPv6 address. The `schemaErrors` property points to the problem. A missing body gives `https://api.publiq.be/probs/body/missing`, a body that is not valid JSON `https://api.publiq.be/probs/body/invalid-syntax`. An IP address without a known location is not an error: it gives a `200` without a `location`.
 * `401` `https://api.publiq.be/probs/auth/unauthorized`: the access token is missing, invalid or expired. See [Authentication](./authentication.md).
 * `403` `https://api.publiq.be/probs/auth/forbidden`: the token is valid, but your client has no access to the Geo API.
 * `404` `https://api.publiq.be/probs/url/not-found`: a required query parameter is missing, has an invalid value, or two parameters cannot be combined (for example `alternatives` with `via`). The `detail` names the parameter.

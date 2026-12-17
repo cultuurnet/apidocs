@@ -19,7 +19,13 @@ In query parameters, coordinates are written as one string: `latitude,longitude`
 
 What `GET /coordinates` returns: a point that matched your text, as `coordinates`. Nothing else for now; descriptive properties such as a name or address may be added later.
 
-A location is not a UiTdatabank place. It has no id and no URL, because it comes from several sources. When you need the UiTdatabank place itself, search it in the [Search API](https://docs.publiq.be/docs/uitdatabank/search-api/introduction) with the coordinates you got.
+An [IP address lookup](#ip-address-lookup) contains a location too: the approximate location of an IP address, usually the centre of a city or region.
+
+A location is not a UiTdatabank place. It has no id, because it comes from several sources. When you need the UiTdatabank place itself, search it in the [Search API](https://docs.publiq.be/docs/uitdatabank/search-api/introduction) with the coordinates you got.
+
+## IP address lookup
+
+What `POST /ip-address-lookups` returns: the IP address you sent and its approximate `location`. That location has, next to its `coordinates`, an `accuracyRadius` in metres that tells how rough it is. A lookup is not stored: it has no id and you cannot retrieve it again. See [locating an IP address](./locating-an-ip-address.md).
 
 ## Route
 
