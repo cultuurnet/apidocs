@@ -25,7 +25,7 @@ A location is not a UiTdatabank place. It has no id, because it comes from sever
 
 ## IP address lookup
 
-What `POST /ip-address-lookups` returns: the IP address you sent and its approximate `location`. That location has, next to its `coordinates`, an `accuracyRadius` in metres that tells how rough it is. A lookup is not stored: it has no id and you cannot retrieve it again. See [locating an IP address](./locating-an-ip-address.md).
+What `POST /ip-address-lookups` returns: the approximate `location` of the IP address you sent. That location has, next to its `coordinates`, an `accuracyRadius` in metres that tells how rough it is. A lookup is not stored: it has no id and you cannot retrieve it again. See [locating an IP address](./locating-an-ip-address.md).
 
 ## Route
 

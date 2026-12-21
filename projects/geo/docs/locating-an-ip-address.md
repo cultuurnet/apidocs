@@ -19,7 +19,6 @@ Content-Type: application/json
 
 ```json
 {
-  "ipAddress": "193.190.253.1",
   "location": {
     "coordinates": { "latitude": 50.8466, "longitude": 4.3528 },
     "accuracyRadius": 20000
@@ -27,7 +26,7 @@ Content-Type: application/json
 }
 ```
 
-The response is an [IP address lookup](./terminology.md#ip-address-lookup): the IP address you sent and its [location](./terminology.md#location). Next to the coordinates, that location has an `accuracyRadius`: the radius in metres around the coordinates in which the IP address is expected to be. Both IPv4 and IPv6 addresses work:
+The response is an [IP address lookup](./terminology.md#ip-address-lookup): the [location](./terminology.md#location) of the IP address you sent. The IP address itself is not repeated in the response. Next to the coordinates, that location has an `accuracyRadius`: the radius in metres around the coordinates in which the IP address is expected to be. Both IPv4 and IPv6 addresses work:
 
 ```json
 {
@@ -65,12 +64,10 @@ The Geo API does not look at the IP address your request comes from, because tha
 
 ## When no location is known
 
-Not every IP address has a location. Private addresses (`192.168.1.1`, `10.0.0.1`), loopback addresses (`127.0.0.1`, `::1`) and some public ranges are unknown. That is not an error: the API answers `200` with a lookup without `location`:
+Not every IP address has a location. Private addresses (`192.168.1.1`, `10.0.0.1`), loopback addresses (`127.0.0.1`, `::1`) and some public ranges are unknown. That is not an error: the API answers `200` with a lookup without `location`, an empty object:
 
 ```json
-{
-  "ipAddress": "192.168.1.1"
-}
+{}
 ```
 
 Always check that `location` is present. When it is not, fall back to a default, for example the whole of Flanders and Brussels, or ask the end user for a location.

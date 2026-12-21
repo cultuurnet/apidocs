@@ -111,18 +111,8 @@
       "IpAddressLookup": {
         "title": "ipAddressLookup",
         "type": "object",
-        "description": "The result of looking up an IP address: its approximate location, with the radius the address is expected to be in. The lookup is not stored, so it has no id and cannot be retrieved again.",
+        "description": "The result of looking up an IP address: its approximate location, with the radius the address is expected to be in. The IP address itself is not repeated in the result. The lookup is not stored, so it has no id and cannot be retrieved again.",
         "properties": {
-          "ipAddress": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/IpAddress"
-              },
-              {
-                "description": "The IP address that was looked up, as you sent it."
-              }
-            ]
-          },
           "location": {
             "allOf": [
               {
@@ -142,12 +132,8 @@
             ]
           }
         },
-        "required": [
-          "ipAddress"
-        ],
         "examples": [
           {
-            "ipAddress": "193.190.253.1",
             "location": {
               "coordinates": {
                 "latitude": 50.8466,
@@ -156,9 +142,7 @@
               "accuracyRadius": 20000
             }
           },
-          {
-            "ipAddress": "192.168.1.1"
-          }
+          {}
         ]
       },
       "RouteCollection": {
@@ -624,7 +608,7 @@
       "post": {
         "operationId": "post-ip-address-lookups",
         "summary": "Look up an IP address",
-        "description": "Looks up the approximate location of an IP address, and returns it as coordinates with an accuracy radius.\n\nUse it to show what is near the end user of your application without asking for the location of their device. The location is an estimate, usually the centre of the city or region the address is registered in, and can be tens of kilometres off: good enough for a first \"near you\", never for an address or a route. The `accuracyRadius` of the location tells how rough the estimate is.\n\nNothing is stored: the lookup you get back has no id and cannot be retrieved again. The request is a `POST` because the IP address is personal data that does not belong in a URL, and because the answer is not fixed: the location of an IP address can change, so the same request can give another result later.\n\nAn IP address without a known location, such as a private address, returns `200` without a `location`.\n\nRead the [locating an IP address](../docs/locating-an-ip-address.md) guide before you use it.",
+        "description": "Looks up the approximate location of an IP address, and returns it as coordinates with an accuracy radius.\n\nUse it to show what is near the end user of your application without asking for the location of their device. The location is an estimate, usually the centre of the city or region the address is registered in, and can be tens of kilometres off: good enough for a first \"near you\", never for an address or a route. The `accuracyRadius` of the location tells how rough the estimate is.\n\nNothing is stored: the lookup you get back has no id and cannot be retrieved again. The request is a `POST` because the IP address is personal data that does not belong in a URL, and because the answer is not fixed: the location of an IP address can change, so the same request can give another result later.\n\nAn IP address without a known location, such as a private address, returns `200` with an empty object, without a `location`.\n\nRead the [locating an IP address](../docs/locating-an-ip-address.md) guide before you use it.",
         "tags": [
           "IP address lookups"
         ],
@@ -664,7 +648,6 @@
                     "summary": "City",
                     "description": "The city of the IP address is known: the coordinates are the centre of the city.",
                     "value": {
-                      "ipAddress": "193.190.253.1",
                       "location": {
                         "coordinates": {
                           "latitude": 50.8466,
@@ -678,7 +661,6 @@
                     "summary": "Country only",
                     "description": "Only the country of the IP address is known: the coordinates are the centre of the country. Here for an IPv6 address.",
                     "value": {
-                      "ipAddress": "2001:6a8:3c80::1",
                       "location": {
                         "coordinates": {
                           "latitude": 50.8333,
@@ -690,10 +672,8 @@
                   },
                   "No known location": {
                     "summary": "No known location",
-                    "description": "No location is known for the IP address, here because it is a private address.",
-                    "value": {
-                      "ipAddress": "192.168.1.1"
-                    }
+                    "description": "No location is known for the IP address, for example because it is a private address: the lookup is an empty object.",
+                    "value": {}
                   }
                 }
               }
