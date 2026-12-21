@@ -1,0 +1,18 @@
+{
+  "title": "event.boaCapacity.maxDaily",
+  "description": "The maximum number of attendees on a single day of the [event](./models/event.json), declared for BOA reporting (buitenschoolse opvang en activiteiten). See [Declaring BOA capacity](/docs/entry-api/events/boa-capacity.md).",
+  "allOf": [
+    {
+      "$ref": "./common-capacity.json"
+    }
+  ],
+  "examples": [
+    {
+      "type": "limited",
+      "maximum": 30
+    },
+    {
+      "type": "unlimited"
+    }
+  ]
+}

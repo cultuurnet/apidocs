@@ -98,6 +98,12 @@
             },
             {
               "type": "item",
+              "title": "Declaring BOA capacity",
+              "uri": "/docs/entry-api/events/boa-capacity.md",
+              "slug": "entry-api/events/declaring-boa-capacity"
+            },
+            {
+              "type": "item",
               "title": "Creating an online event",
               "uri": "/docs/entry-api/events/create-online.md",
               "slug": "entry-api/events/creating-an-online-event"
