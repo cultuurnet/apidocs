@@ -477,7 +477,7 @@
       "get": {
         "summary": "Search events grouped by place",
         "operationId": "get-events-grouped-by-place",
-        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. The place with the most events comes first. Places with the same number of events are sorted on their id, in ascending order.\n\nIt takes the same filters as `GET /events`. Only events on a place with coordinates count for a place, and online events are not counted for any place.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. `groupBy`, `sort`, `facets`, `embed`, `embedUitpasPrices` and `embedCalendarSummaries` are refused, because the response has no list of events and no facets. A refused parameter, an invalid filter or a `limit` out of range returns a 404, like on `GET /events`.",
+        "description": "Groups the events that match the filters by their place and returns the places, each with the number of matching events on it. An event counts once for each place where it takes place or departs from, so places where events with accompanied transport depart show up too. The place with the highest `eventCount` comes first. Places with the same `eventCount` are sorted on their id, in ascending order.\n\nIt takes the same filters as `GET /events`. The geo filters `bounds`, `coordinates` with `distance`, and `regions` match events whose location or one of whose departure places lies in the area, and only the places in that area are returned. The other filters, such as `postalCode`, `addressCountry` and `locationId`, keep filtering on the location of the event. The events they match still count for all their departure places, which can lie outside the filtered area. Only places with coordinates are returned, and online events are not counted for any place.\n\nThe response is a paged collection. `totalItems` is the number of places, not the number of events. `groupBy`, `sort`, `facets`, `embed`, `embedUitpasPrices` and `embedCalendarSummaries` are refused, because the response has no list of events and no facets. A refused parameter, an invalid filter or a `limit` out of range returns a 404, like on `GET /events`.",
         "x-internal": true,
         "parameters": [
           {
@@ -696,18 +696,22 @@
                             "latitude": 50.88,
                             "longitude": 4.7
                           },
-                          "eventCount": 3
+                          "eventCount": 4,
+                          "locationEventCount": 3,
+                          "departureEventCount": 1
                         },
                         {
-                          "@id": "https://io-test.uitdatabank.be/place/85b04295-479c-40f5-b3dd-469dfb4387b3",
+                          "@id": "https://io-test.uitdatabank.be/place/3a1b9c0e-6d2f-4e8a-9b7c-2f5d8e1a4c63",
                           "name": {
-                            "nl": "Stuk"
+                            "nl": "Station Leuven"
                           },
                           "geo": {
-                            "latitude": 50.87,
-                            "longitude": 4.71
+                            "latitude": 50.88,
+                            "longitude": 4.72
                           },
-                          "eventCount": 2
+                          "eventCount": 2,
+                          "locationEventCount": 0,
+                          "departureEventCount": 2
                         }
                       ]
                     }
