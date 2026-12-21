@@ -2,11 +2,6 @@
   "title": "bookingInfo",
   "type": "object",
   "description": "Booking info to buy tickets or reserve a place, containing one or more phone numbers, email addresses, and/or website URLs. [Here is a detailed guide](./entry-api/shared/booking-and-contact-info#bookinginfo) with more information.",
-  "dependentRequired": {
-    "url": [
-      "urlLabel"
-    ]
-  },
   "examples": [
     {
       "phone": "+32/01234567890",
@@ -40,47 +35,7 @@
       "description": "URL to a website for booking purposes."
     },
     "urlLabel": {
-      "type": "object",
-      "description": "Call-to-action text to show for the link to the booking url. See [our suggested values](./entry-api/shared/booking-and-contact-info#urllabel).",
-      "minProperties": 1,
-      "examples": [
-        {
-          "nl": "Nederlandse tekst",
-          "fr": "Texte français",
-          "de": "Deutscher Text",
-          "en": "English text"
-        }
-      ],
-      "properties": {
-        "nl": {
-          "type": "string",
-          "description": "Dutch description",
-          "example": "Nederlandse beschrijving",
-          "pattern": "\\S",
-          "minLength": 1
-        },
-        "fr": {
-          "type": "string",
-          "description": "French description",
-          "example": "Description français",
-          "pattern": "\\S",
-          "minLength": 1
-        },
-        "de": {
-          "type": "string",
-          "description": "German description",
-          "example": "Deutscher Beschreibung",
-          "pattern": "\\S",
-          "minLength": 1
-        },
-        "en": {
-          "type": "string",
-          "description": "English description",
-          "example": "English description",
-          "pattern": "\\S",
-          "minLength": 1
-        }
-      }
+      "$ref": "./common-bookingInfo-urlLabel.json"
     },
     "availabilityStarts": {
       "description": "The date & time when the booking period starts",
