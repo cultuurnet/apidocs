@@ -60,7 +60,9 @@ These headers can contain a list of addresses, and every address that was not ad
 
 The Geo API does not look at the IP address your request comes from, because that is the address of your server.
 
-> An IP address is personal data. Only pass it on to find a location for the end user it belongs to, and do not store it with the result longer than you need to.
+<!-- theme: warning -->
+
+> An IP address is personal data. If you use this endpoint in your own project or product, you must mention in the privacy statement of that project or product that the IP address of the end user is used to determine their approximate location. Only pass it on to find a location for the end user it belongs to, and do not store it with the result longer than you need to.
 
 ## When no location is known
 
