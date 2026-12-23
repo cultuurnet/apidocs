@@ -291,7 +291,7 @@ The following table gives an overview of all the required/optional parameters:
 | `response_type`         | `code`                                                                                                                                                                                               | **Required**                                                          | Indicates which OAuth2 grant type will be used. **Must** be set to `code` for the "Authorization Code" flows documented on this page.                                                                                                                            |
 | `client_id`             | Your application's client id                                                                                                                                                                         | **Required**                                                          | Used to validate the authorization code when exchanging it for a user access token.                                                                                                                                                                              |
 | `redirect_uri`          | For example `https://your-application.com/authorize`                                                                                                                                                 | **Required**                                                          | A URL of your application starting with `https://` to redirect the user back to after logging in. A `code` query parameter with the authorization code that can be exchanged for a user access token by your application will be appended at the end.            |
-| `scope`                 | A space-delimited string with one or more of the following values: `openid`, `profile`, `email`, `offline_access`, `legacy`, and optional [API scopes](#api-scopes) like `publiq-api-sapi-scope`                         |Required if you want to fetch user info, use refresh tokens, or need an optional API scope| Determines which user info will be shared with your application, if you want a refresh token or not, and which optional API scopes you need. User info is only included if the scope is configured for your client or requested here. The `profile`, `email` and `legacy` scopes only work together with `openid`. Suggested to be set to `openid profile email offline_access` if you need all user info. See [scopes](#scopes) for more info.|
+| `scope`                 | A space-delimited string with one or more of the following values: `openid`, `profile`, `email`, `offline_access`, `legacy`, and optional [API scopes](#api-scopes) like `publiq-api-sapi-scope`                         | Required if you want to fetch **user info**, use **refresh tokens**, or need an **optional API scope** | Determines which user info will be shared with your application, if you want a refresh token or not, and which optional API scopes you need. Only include the scopes that your application actually needs. User info is only included if the scope is configured for your client or requested here. The `profile`, `email` and `legacy` scopes only work together with `openid`. See [scopes](#scopes) for more info. |
 | `code_challenge`        | String generated from a cryptographically-random code verifier.                                                                                                                                      | Required if using **PKCE**                                            | See the [PKCE example](#example-1) for more info.                                                                                                                                                                                                                |
 | `code_challenge_method` | `S256`                                                                                                                                                                                               | Required if using **PKCE**                                            | **Must** be set to `S256`. See the [PKCE example](#example-1) for more info.                                                                                                                                                                                     |
 | `prompt`                | `login` or omitted (default)                                                                                                                                                                         | Optional                                                              | If set to `login`, the user will always be asked to login even if they still have an active session on the authorization server.                                                                                                                                 |
@@ -357,7 +357,7 @@ You can only get scopes that are assigned to your client. Requesting other scope
 
 ### Custom scopes
 
-Besides the official scopes described on this page, your client can also have custom scopes. These are configured by publiq for specific use cases and are not documented here. [TO CONFIRM: who assigns custom scopes and how they can be requested]
+Besides the official scopes described on this page, your client can also have custom scopes. These are configured by publiq for specific use cases and are not documented here.
 
 ## User info
 
@@ -391,16 +391,16 @@ Response JSON example:
 ```
 ### Available claims
 
-| Claim            | Description                                       | Example                  | Required scopes     |
-| ---------------- | ------------------------------------------------- | ------------------------ | ------------------- |
-| `sub`            | Unique id of the user                             | `google-oauth2\|108326107941343586958` | `openid` |
-| `given_name`     | First name                                        | `John`                   | `openid`, `profile` |
-| `gender`         | Gender                                            | `M`                      | `openid`, `profile` |
-| `birthdate`      | Date of birth                                     | `2000-12-22`             | `openid`, `profile` |
-| `postal_code`    | Postal code                                       | `2000`                   | `openid`, `profile` |
-| `locale`         | Preferred language for communication              | `nl`                     | `openid`, `profile` |
-| `email`          | Email address                                     | `john.doe@example.com`   | `openid`, `email`   |
-| `email_verified` | Whether the email address has been verified       | `true`                   | `openid`, `email`   |
+| Claim            | Description                                 | Example                                | Required scopes     |
+| ---------------- | ------------------------------------------- | -------------------------------------- | ------------------- |
+| `sub`            | Unique id of the user                       | `google-oauth2\|108326107941343586958` | `openid`            |
+| `given_name`     | First name                                  | `John`                                 | `openid`, `profile` |
+| `gender`         | Gender                                      | `M`                                    | `openid`, `profile` |
+| `birthdate`      | Date of birth                               | `2000-12-22`                           | `openid`, `profile` |
+| `postal_code`    | Postal code                                 | `2000`                                 | `openid`, `profile` |
+| `locale`         | Preferred language for communication        | `nl`                                   | `openid`, `profile` |
+| `email`          | Email address                               | `john.doe@example.com`                 | `openid`, `email`   |
+| `email_verified` | Whether the email address has been verified | `true`                                 | `openid`, `email`   |
 
 Claims are only included if the scope is configured for your client **or** requested when logging in. You always need to request `openid` together with the scope that contains the claim (`profile` or `email`). If a third party requests the `profile` or `email` scope, the user also has to give [consent](#user-consent). See [scopes](#scopes) for more info.
 
@@ -408,12 +408,12 @@ Claims are only included if the scope is configured for your client **or** reque
 
 The following claims are deprecated and we advise against using them. If you still use them, we recommend switching to one of the claims above.
 
-| Deprecated claim     | Replacement                                         |
-| -------------------- | --------------------------------------------------- |
-| `first_name`         | `given_name`                                        |
-| `name`               | `given_name`                                        |
-| `nickname`           | `email`                                             |
-| `preferred_username` | `email`                                             |
+| Deprecated claim     | Replacement  |
+| -------------------- | ------------ |
+| `first_name`         | `given_name` |
+| `name`               | `given_name` |
+| `nickname`           | `email`      |
+| `preferred_username` | `email`      |
 
 For now we still provide these claims, but only if the `legacy` scope is configured for your client and/or requested when logging in. New clients no longer receive the `legacy` scope from December 2027.
 
