@@ -80,7 +80,7 @@ When a user clicks the login link in your application (step 1), your application
 
 ```
 https://account-test.uitid.be/realms/uitid/protocol/openid-connect/auth?
-  scope=openid email offline_access&
+  scope=openid profile email offline_access&
   response_type=code&
   client_id=YOUR_CLIENT_ID&
   redirect_uri=https://YOUR_CLIENT_CALLBACK_URL
@@ -88,7 +88,7 @@ https://account-test.uitid.be/realms/uitid/protocol/openid-connect/auth?
 
 Note that:
 
-* The `scope` parameter is suggested to always be set to `openid email offline_access` to get an access token that can be used to fetch the first name and email address of the logged in user afterwards (`openid email`), as well as a refresh token (`offline_access`). See [scopes](#scopes) for more info.
+* The `scope` parameter determines which user info you receive. Only include the scopes that your application actually needs. Use `openid` to get the unique id of the user, add `profile` and/or `email` only if you need those details, and add `offline_access` only if you want a refresh token. For example, `openid email offline_access` if you only need the email address. See [scopes](#scopes) for more info.
 * The `redirect_uri` must already be registered on our end as a valid redirect URI (see [requirements](#requirements)).
 
 The `/realms/uitid/protocol/openid-connect/auth` URL supports more parameters than the ones used in this example. See [login parameters](#login-parameters) for more info.
@@ -214,7 +214,7 @@ Next, your application redirects the user to the `/realms/uitid/protocol/openid-
 
 ```
 https://account-test.uitid.be/realms/uitid/protocol/openid-connect/auth?
-  scope=openid email offline_access&
+  scope=openid profile email offline_access&
   response_type=code&
   client_id=YOUR_CLIENT_ID&
   code_challenge=YOUR_CODE_CHALLENGE&
@@ -224,7 +224,7 @@ https://account-test.uitid.be/realms/uitid/protocol/openid-connect/auth?
 
 Note that:
 
-* The `scope` parameter is suggested to always be set to `openid email offline_access` to get an access token that can be used to fetch the first name and email address of the logged in user afterwards (`openid email`), as well as a refresh token (`offline_access`). See [scopes](#scopes) for more info.
+* The `scope` parameter determines which user info you receive. Only include the scopes that your application actually needs. Use `openid` to get the unique id of the user, add `profile` and/or `email` only if you need those details, and add `offline_access` only if you want a refresh token. For example, `openid email offline_access` if you only need the email address. See [scopes](#scopes) for more info.
 * The `code_challenge_method` is required and must always be set to `S256` as it is the only one supported by UiTiD.
 * The `redirect_uri` must already be registered on our end as a valid redirect URI (see [requirements](#requirements)).
 
@@ -291,7 +291,7 @@ The following table gives an overview of all the required/optional parameters:
 | `response_type`         | `code`                                                                                                                                                                                               | **Required**                                                          | Indicates which OAuth2 grant type will be used. **Must** be set to `code` for the "Authorization Code" flows documented on this page.                                                                                                                            |
 | `client_id`             | Your application's client id                                                                                                                                                                         | **Required**                                                          | Used to validate the authorization code when exchanging it for a user access token.                                                                                                                                                                              |
 | `redirect_uri`          | For example `https://your-application.com/authorize`                                                                                                                                                 | **Required**                                                          | A URL of your application starting with `https://` to redirect the user back to after logging in. A `code` query parameter with the authorization code that can be exchanged for a user access token by your application will be appended at the end.            |
-| `scope`                 | A space-delimited string with one or more of the following values: `openid`, `email`, `offline_access`, and optional [API scopes](#api-scopes) like `publiq-api-sapi-scope`                         | Required if you want to fetch **user info**, use **refresh tokens**, or need an **optional API scope** | Determines which user info will be shared with your application, if you want a refresh token or not, and which optional API scopes you need. Suggested to always be set to `openid email offline_access` for best results. See [scopes](#scopes) for more info. |
+| `scope`                 | A space-delimited string with one or more of the following values: `openid`, `profile`, `email`, `offline_access`, `legacy`, and optional [API scopes](#api-scopes) like `publiq-api-sapi-scope`                         | Required if you want to fetch **user info**, use **refresh tokens**, or need an **optional API scope** | Determines which user info will be shared with your application, if you want a refresh token or not, and which optional API scopes you need. Only include the scopes that your application actually needs. User info is only included if the scope is configured for your client or requested here. The `profile`, `email` and `legacy` scopes only work together with `openid`. See [scopes](#scopes) for more info. |
 | `code_challenge`        | String generated from a cryptographically-random code verifier.                                                                                                                                      | Required if using **PKCE**                                            | See the [PKCE example](#example-1) for more info.                                                                                                                                                                                                                |
 | `code_challenge_method` | `S256`                                                                                                                                                                                               | Required if using **PKCE**                                            | **Must** be set to `S256`. See the [PKCE example](#example-1) for more info.                                                                                                                                                                                     |
 | `prompt`                | `login` or omitted (default)                                                                                                                                                                         | Optional                                                              | If set to `login`, the user will always be asked to login even if they still have an active session on the authorization server.                                                                                                                                 |
@@ -315,14 +315,31 @@ When redirecting the user to the `GET /realms/uitid/protocol/openid-connect/auth
 The following values can be used:
 
 * **offline\_access**: If used, the `POST /realms/uitid/protocol/openid-connect/token` response will include an additional `refresh_token` property that can be used to renew the access token when it is expired.
-* **openid**: If used, an additional [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) will be included in the `POST /realms/uitid/protocol/openid-connect/token` response as an `id_token` property. This token contains the user's first name, and optionally their email address if the `email` scope is also requested. It can be decoded to read this information without making an HTTP request. Alternatively, if the `openid` scope is requested the **access** token that you get back can be used to make a request to the `GET /userinfo` endpoint on the authorization server to [fetch the user info](#user-info).
-* **email**: If used, `email` and `email_verified` claims will be included in the ID token and `/userinfo` endpoint. (Requires `openid` scope)
+* **openid**: If used, an additional [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) will be included in the `POST /realms/uitid/protocol/openid-connect/token` response as an `id_token` property. It contains the `sub` claim, the unique id of the user. It can be decoded to read this information without making an HTTP request. Alternatively, if the `openid` scope is requested the **access** token that you get back can be used to make a request to the `GET /userinfo` endpoint on the authorization server to [fetch the user info](#user-info). The `openid` scope is required for all scopes below.
+* **profile**: If used, the `given_name`, `gender`, `birthdate`, `postal_code` and `locale` claims will be included in the ID token and `/userinfo` endpoint. You need to request both `openid` and `profile`. Without `openid`, no user info is returned.
+* **email**: If used, the `email` and `email_verified` claims will be included in the ID token and `/userinfo` endpoint. You need to request both `openid` and `email`. Without `openid`, no user info is returned.
+* **legacy**: If used, the deprecated claims `name`, `nickname`, `preferred_username` and `first_name` will be included. See [deprecated user info](#deprecated-user-info). You need to request both `openid` and `legacy`.
 
 If you want to specify **multiple** values, combine them as a single space-delimited string. For example:
 
 ```
-/realms/uitid/protocol/openid-connect/auth?scope=openid email offline_access&...
+/realms/uitid/protocol/openid-connect/auth?scope=openid profile email offline_access&...
 ```
+
+<!-- theme: warning -->
+
+> User info is only included if the following conditions are met:
+>
+> 1. The `openid` scope is requested, together with the scope that contains the claim (`profile` or `email`).
+> 2. The scope is configured for your client on our authorization server **or** requested in the `scope` parameter when redirecting the user to log in.
+>
+> If a claim is missing from the ID token or the `/userinfo` response, check these conditions first. For third parties, also check that the user gave [consent](#user-consent).
+
+### User consent
+
+When a third party requests the `profile` or `email` scope, the user sees a consent screen during login. On this screen the user has to give permission to share this info with the application.
+
+Only request the scopes that you actually need.
 
 ### API scopes
 
@@ -333,16 +350,22 @@ Most API scopes are **default** scopes for your client. These are always include
 Some API scopes can be configured as **optional** scopes for your client. These are only included in your access token if you add them to the `scope` parameter. For example:
 
 ```
-/realms/uitid/protocol/openid-connect/auth?scope=openid email offline_access publiq-api-sapi-scope&...
+/realms/uitid/protocol/openid-connect/auth?scope=openid profile email offline_access publiq-api-sapi-scope&...
 ```
 
 You can only get scopes that are assigned to your client. Requesting other scopes will not give you access to other APIs. If you get a `403 Forbidden` response from an API with a valid token, your client might not have access to that API, or the API scope is optional for your client and you did not request it.
+
+### Custom scopes
+
+Besides the official scopes described on this page, your client can also have custom scopes. These are configured by publiq for specific use cases and are not documented here.
 
 ## User info
 
 If you have requested the `openid` scope and optionally the `email` scope, you will recieve an additional [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) when requesting your access token. This ID token is a [JWT](https://jwt.io/) that contains the given name and optionally the email address of the logged in user as standardized OpenID claims, which you may cache for the duration of the user's session.
 
 Alternatively, you may fetch the info of the logged in user using your user access token on the `GET /realms/uitid/protocol/openid-connect/userinfo` endpoint of the authorization server.
+
+Read more about this endpoint in the [OpenID Connect specification](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo).
 
 Request example:
 
@@ -356,14 +379,43 @@ Response JSON example:
 
 ```json
 {
-    "sub": "google-oauth2|108326107941343586958", # User's UiTiD v2 id, always present
-    "given_name": "John", # User's first name, Always present
+    "sub": "google-oauth2|108326107941343586958", # Always present
+    "given_name": "John", # Included if profile scope was requested
+    "gender": "M", # Included if profile scope was requested
+    "birthdate": "2000-12-22", # Included if profile scope was requested
+    "postal_code": "2000", # Included if profile scope was requested
+    "locale": "nl", # Included if profile scope was requested
     "email": "john.doe@example.com", # Included if email scope was requested
     "email_verified": true # Included if email scope was requested
 }
 ```
+### Available claims
 
-Read more about this endpoint in the [OpenID Connect specification](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo).
+| Claim            | Description                                 | Example                                | Required scopes     |
+| ---------------- | ------------------------------------------- | -------------------------------------- | ------------------- |
+| `sub`            | Unique id of the user                       | `google-oauth2\|108326107941343586958` | `openid`            |
+| `given_name`     | First name                                  | `John`                                 | `openid`, `profile` |
+| `gender`         | Gender                                      | `M`                                    | `openid`, `profile` |
+| `birthdate`      | Date of birth                               | `2000-12-22`                           | `openid`, `profile` |
+| `postal_code`    | Postal code                                 | `2000`                                 | `openid`, `profile` |
+| `locale`         | Preferred language for communication        | `nl`                                   | `openid`, `profile` |
+| `email`          | Email address                               | `john.doe@example.com`                 | `openid`, `email`   |
+| `email_verified` | Whether the email address has been verified | `true`                                 | `openid`, `email`   |
+
+Claims are only included if the scope is configured for your client **or** requested when logging in. You always need to request `openid` together with the scope that contains the claim (`profile` or `email`). If a third party requests the `profile` or `email` scope, the user also has to give [consent](#user-consent). See [scopes](#scopes) for more info.
+
+### Deprecated user info
+
+The following claims are deprecated and we advise against using them. If you still use them, we recommend switching to one of the claims above.
+
+| Deprecated claim     | Replacement  |
+| -------------------- | ------------ |
+| `first_name`         | `given_name` |
+| `name`               | `given_name` |
+| `nickname`           | `email`      |
+| `preferred_username` | `email`      |
+
+For now we still provide these claims, but only if the `legacy` scope is configured for your client and/or requested when logging in. New clients no longer receive the `legacy` scope from December 2027.
 
 ## Decoding tokens
 
